@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { name: 'Research', items: all.filter((p) => p.data.category === 'research') },
+  { name: 'Engineering', items: all.filter((p) => p.data.category === 'engineering') },
+];
+---
+<Base title="Research" description="Research and engineering projects on river geomorphology, sand and gravel mining, flood risk, and remote sensing.">
+  <h1 class="page-title">Research</h1>
+  <p class="lede">Rivers, sediment, and the people who depend on both. Remote sensing, fieldwork, and reproducible code.</p>
+  {groups.map((g) => (
+    <section class="section">
+      <h2 class="year-head">{g.name}</h2>
+      <ol class="rows">
+        {g.items.map((p) => (
+          <li class="row">
+            <span class="when">{p.data.year}</span>
+            <span class="title"><a href={`/research/${p.id}/`}>{p.data.title}</a><span class="sub">{p.data.description}</span></span>
+            <span class="aside">→</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</Base>

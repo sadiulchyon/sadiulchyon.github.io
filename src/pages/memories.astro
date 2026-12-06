@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import memories from '../data/memories.json';
+
+const tags = ['all', ...new Set(memories.flatMap((m) => m.tags))];
+const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+---
+<Base title="Memories" description="Field days, conferences, and mountains.">
+  <h1 class="page-title">Memories</h1>
+  <p class="lede">Field days, milestones, travels, and the quiet scenes in between.</p>
+  <nav class="tabs" aria-label="Filter by tag">
+    {tags.map((t, i) => <button class={i === 0 ? 'on' : undefined} data-tag={t}>{t}</button>)}
+  </nav>
+  <div class="gallery">
+    {memories.map((m) => (
+      <figure data-tags={m.tags.join(' ')}>
+        <img src={m.image} alt={m.title} loading="lazy" decoding="async" />
+        <figcaption>
+          {m.title}
+          <span class="meta">{fmt(m.date)} · {m.tags.join(', ')}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+    const figs = document.querySelectorAll<HTMLElement>('.gallery figure');
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.toggle('on', x === b));
+        const t = b.dataset.tag!;
+        figs.forEach((f) => (f.hidden = t !== 'all' && !f.dataset.tags!.split(' ').includes(t)));
+      })
+    );
+  </script>
+</Base>

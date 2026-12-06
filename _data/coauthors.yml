@@ -1,6 +1,0 @@
-# Co-author name variants + profile links, used by jekyll-scholar to auto-link
-# author names in the publications list. Add entries as needed, e.g.:
-#
-# "Best":
-#   - firstname: ["Jim", "J."]
-#     url: https://example.edu/jim-best

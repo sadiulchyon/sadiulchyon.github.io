@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { publications } from '../data/publications';
+import cv from '../data/cv.json';
+
+const featured = publications.find((p) => p.featured)!;
+const projects = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const talks = (cv.find((s) => s.title === 'Conference Presentations')?.contents ?? []) as { title: string; year: string }[];
+
+type Item = { kind: 'research' | 'paper' | 'talk'; when: string; title: string; sub?: string; href?: string; aside: string };
+const items: Item[] = [
+  ...projects.map((p) => ({ kind: 'research' as const, when: p.data.year, title: p.data.title, sub: p.data.description, href: `/research/${p.id}/`, aside: p.data.category })),
+  ...publications
+    .filter((p) => !p.featured && p.kind === 'journal')
+    .map((p) => ({ kind: 'paper' as const, when: String(p.year), title: p.title, sub: p.venue.split(/\s\d/)[0], href: p.url, aside: p.status ?? 'paper' })),
+  ...talks.slice(0, 5).map((t) => {
+    const m = t.title.match(/^"(.+?)\.?"\s*(.*)$/);
+    return { kind: 'talk' as const, when: t.year, title: m ? m[1] : t.title, sub: m ? m[2] : undefined, aside: 'talk' };
+  }),
+];
+---
+<Base>
+  <nav class="tabs" aria-label="Filter">
+    <button class="on" data-filter="all">All</button>
+    <button data-filter="research">Research</button>
+    <button data-filter="paper">Papers</button>
+    <button data-filter="talk">Talks</button>
+  </nav>
+
+  <article class="feature">
+    <div class="chips"><span class="chip solid">Latest</span><span class="chip">Paper</span></div>
+    <h2><a href={featured.url} target="_blank" rel="noopener">From extraction to recovery: gravel mining in the Lubhachorra River</a></h2>
+    <p>{featured.abstract}</p>
+    <div class="meta">{featured.year} · Cell Reports Sustainability · with Jim Best & Shah Md Atiqul Haq</div>
+  </article>
+
+  <ol class="rows" id="feed">
+    {items.map((it) => (
+      <li class="row" data-kind={it.kind}>
+        <span class="when">{it.when}</span>
+        <span class="title">
+          {it.href ? <a href={it.href} target={it.href.startsWith('http') ? '_blank' : undefined} rel={it.href.startsWith('http') ? 'noopener' : undefined}>{it.title}</a> : it.title}
+          {it.sub && <span class="sub">{it.sub}</span>}
+        </span>
+        <span class="aside">{it.aside}</span>
+      </li>
+    ))}
+  </ol>
+
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+    const rows = document.querySelectorAll<HTMLElement>('#feed .row');
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.toggle('on', x === b));
+        const f = b.dataset.filter;
+        rows.forEach((r) => (r.hidden = f !== 'all' && r.dataset.kind !== f));
+      })
+    );
+  </script>
+</Base>
