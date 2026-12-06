@@ -3,7 +3,7 @@ export const site = {
   fullName: 'Md Sadiul Alam Chyon',
   tagline: 'I strive to understand the rivers and climb the mountains.',
   description:
-    'PhD candidate in Geography & GIS at the University of Illinois Urbana-Champaign, studying river geomorphology, sand and gravel mining, flood risk, and remote sensing of sediment transport.',
+    'Fluvial geomorphologist studying sand and gravel mining, river change, and flood risk with remote sensing and fieldwork. PhD, University of Illinois Urbana-Champaign; postdoc at the University of Tennessee, Knoxville.',
   url: 'https://sadiulchyon.github.io',
   email: 'mchyon2@illinois.edu',
   office: 'Room 1054, Natural History Building, University of Illinois',

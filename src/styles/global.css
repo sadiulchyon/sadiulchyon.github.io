@@ -282,3 +282,4 @@ img { max-width: 100%; display: block; }
   .lb-info { padding: 0 16px 20px; flex-direction: column; gap: 6px; }
   .lb-prev, .lb-next { display: none; }
 }
+.intro { margin-bottom: 8px; } .intro p:first-child { font-size: 22px; line-height: 1.5; color: var(--fg); }

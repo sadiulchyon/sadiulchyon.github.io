@@ -11,4 +11,4 @@ A companion study to my work on the Lubha River, this project traces the full im
 
 Using Google Earth Engine scripts built for seasonal sand-bar and water-dynamics change detection, the project reconstructs nearly four decades of channel and sediment response to extraction, connecting long-term morphological change back to specific phases of mining activity. The code and workflow are version-controlled and shareable so the analysis can be reproduced or extended to other rivers.
 
-A manuscript on this work is in preparation for *Water Resources Research*.
+A manuscript on the physical impacts is under review at *Water Resources Research*, and a companion paper on the social impacts and governance is under review at *Global Environmental Change*.

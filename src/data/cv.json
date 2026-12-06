@@ -26,9 +26,9 @@
     "type": "time_table",
     "contents": [
       {
-        "title": "PhD (Expected Fall 2026), Geography & GIScience",
-        "institution": "University of Illinois Urbana-Champaign",
-        "year": "2021 - "
+        "title": "PhD, Geography & GIScience",
+        "institution": "University of Illinois Urbana-Champaign (advisor: Jim Best)",
+        "year": "2026"
       },
       {
         "title": "MSc, Water Resources Development",
@@ -49,7 +49,7 @@
       {
         "title": "Research Assistant (Advisor: Dr. Jim Best)",
         "institution": "Department of Geography & GIS, University of Illinois Urbana-Champaign",
-        "year": "2021 - ",
+        "year": "2021 - 2026",
         "description": [
           "Quantified multi-decadal sediment extraction and land-water change using Landsat and Sentinel-2 time series in Google Earth Engine and machine-learning workflows to support river-system analysis and watershed-scale decision making.",
           "Developed reproducible geospatial workflows and shareable code repositories for Google Earth Engine analysis, satellite-data acquisition, river-change monitoring, and GIS/remote-sensing teaching materials.",
@@ -87,7 +87,7 @@
         "institution": "Department of Geography & GIS, University of Illinois Urbana-Champaign",
         "year": "2022 - ",
         "description": [
-          "Earth’s Physical Systems (Fall 2023, Spring 2026): designed and delivered lab sessions.",
+          "Earth’s Physical Systems (Fall 2023, Spring 2026, Summer 2026): designed and delivered lab sessions.",
           "Global Development & Environment; Social & Environmental Issues (Fall 2022, Spring 2023): graded assignments; proctored exams."
         ]
       },
@@ -114,6 +114,14 @@
     "type": "time_table",
     "contents": [
       {
+        "title": "Postdoctoral Research Associate (with Dr. Anner Paldor)",
+        "institution": "Department of Earth, Environmental & Planetary Sciences, University of Tennessee, Knoxville",
+        "year": "2027 - ",
+        "description": [
+          "Co-developing an NSF proposal on sediment routing, groundwater, and marsh elevation along the eastern Gulf of Mexico."
+        ]
+      },
+      {
         "title": "Civil Engineer",
         "institution": "Bangladesh Water Development Board",
         "year": "2016 - 2020",
@@ -136,7 +144,7 @@
     "type": "time_table",
     "contents": [
       {
-        "title": "\"From Extraction to Recovery: Understanding the Geomorphological and Social Transformations of Gravel Mining.\" Oral presentation, AGU Fall Meeting, New Orleans, LA",
+        "title": "\"From Extraction to Recovery: Understanding the Geomorphological and Social Transformations of Gravel Mining.\" Oral presentation (EP42B-06), AGU Fall Meeting, New Orleans, LA",
         "year": "2025"
       },
       {
@@ -189,6 +197,10 @@
     "title": "Fellowships, Awards & Grants",
     "type": "time_table",
     "contents": [
+      {
+        "title": "Beatty Fellowship",
+        "year": "2026"
+      },
       {
         "title": "Russell Fellowship",
         "year": "2024 - 2025",

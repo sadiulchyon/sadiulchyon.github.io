@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { dissertation as d } from '../../data/dissertation';
 
 const all = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 const groups = [
@@ -11,9 +12,27 @@ const groups = [
 <Base title="Research" description="Research and engineering projects on river geomorphology, sand and gravel mining, flood risk, and remote sensing.">
   <h1 class="page-title">Research</h1>
   <p class="lede">Rivers, sediment, and the people who depend on both. Remote sensing, fieldwork, and reproducible code.</p>
+  <section class="section">
+    <h2 class="year-head">Dissertation</h2>
+    <div style="padding:20px 0 8px">
+      <h3 style="font-size:26px;font-weight:500;line-height:1.25;margin:0 0 10px">{d.title}</h3>
+      <p class="meta" style="margin:0 0 14px">{d.institution} · Advisor: {d.advisor} · Committee: {d.committee}</p>
+      <p style="color:var(--muted);font-size:18px;margin:0">{d.summary}</p>
+    </div>
+    <ol class="rows">
+      {d.chapters.map((c) => (
+        <li class="row">
+          <span class="when">Ch. {c.n}</span>
+          <span class="title" style="font-size:17px">{c.href ? <a href={c.href} target="_blank" rel="noopener">{c.title}</a> : c.title}</span>
+          <span class="aside">{c.note ?? ''}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   {groups.map((g) => (
     <section class="section">
-      <h2 class="year-head">{g.name}</h2>
+      <h2 class="year-head">{g.name} projects</h2>
       <ol class="rows">
         {g.items.map((p) => (
           <li class="row">

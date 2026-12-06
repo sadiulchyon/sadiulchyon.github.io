@@ -1,62 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import { publications } from '../data/publications';
+import { news } from '../data/news';
+import { site } from '../data/site';
 import cv from '../data/cv.json';
 
-const featured = publications.find((p) => p.featured)!;
-const projects = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
-const talks = (cv.find((s) => s.title === 'Conference Presentations')?.contents ?? []) as { title: string; year: string }[];
-
-type Item = { kind: 'research' | 'paper' | 'talk'; when: string; title: string; sub?: string; href?: string; aside: string };
-const items: Item[] = [
-  ...projects.map((p) => ({ kind: 'research' as const, when: p.data.year, title: p.data.title, sub: p.data.description, href: `/research/${p.id}/`, aside: p.data.category })),
-  ...publications
-    .filter((p) => !p.featured && p.kind === 'journal')
-    .map((p) => ({ kind: 'paper' as const, when: String(p.year), title: p.title, sub: p.venue.split(/\s\d/)[0], href: p.url, aside: p.status ?? 'paper' })),
-  ...talks.slice(0, 5).map((t) => {
-    const m = t.title.match(/^"(.+?)\.?"\s*(.*)$/);
-    return { kind: 'talk' as const, when: t.year, title: m ? m[1] : t.title, sub: m ? m[2] : undefined, aside: 'talk' };
-  }),
-];
+const education = (cv.find((s) => s.title === 'Education')?.contents ?? []) as { title: string; institution: string; year: string }[];
 ---
 <Base>
-  <nav class="tabs" aria-label="Filter">
-    <button class="on" data-filter="all">All</button>
-    <button data-filter="research">Research</button>
-    <button data-filter="paper">Papers</button>
-    <button data-filter="talk">Talks</button>
-  </nav>
+  <section class="prose intro">
+    <p>I am a fluvial geomorphologist. I study how sand and gravel mining reshapes rivers, and what that means for the communities who live along them, using remote sensing, spatial statistics, and fieldwork.</p>
+    <p>I recently completed my PhD in Geography &amp; GIScience at the University of Illinois Urbana-Champaign, advised by <strong>Jim Best</strong>. In January 2027 I join the <strong>University of Tennessee, Knoxville</strong> as a Postdoctoral Research Associate with <strong>Anner Paldor</strong>, working on sediment routing, groundwater, and marsh elevation along the eastern Gulf of Mexico.</p>
+    <p>Before graduate school I spent four years as a civil engineer with the Bangladesh Water Development Board, designing riverbank protection and modeling catchments. My research lives on the <a href="/research/">Research</a> page, and my papers on <a href="/publications/">Papers</a>.</p>
+  </section>
 
-  <article class="feature">
-    <div class="chips"><span class="chip solid">Latest</span><span class="chip">Paper</span></div>
-    <h2><a href={featured.url} target="_blank" rel="noopener">From extraction to recovery: gravel mining in the Lubhachorra River</a></h2>
-    <p>{featured.abstract}</p>
-    <div class="meta">{featured.year} · Cell Reports Sustainability · with Jim Best & Shah Md Atiqul Haq</div>
-  </article>
+  <section class="section">
+    <div class="section-head"><h2 class="year-head" style="border:0;padding:0;margin:0">News</h2></div>
+    <ol class="rows">
+      {news.map((n) => (
+        <li class="row">
+          <span class="when">{n.when}</span>
+          <span class="title" style="font-size:17px">
+            {n.href ? <a href={n.href} target="_blank" rel="noopener">{n.text}</a> : n.text}
+          </span>
+          <span class="aside"></span>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-  <ol class="rows" id="feed">
-    {items.map((it) => (
-      <li class="row" data-kind={it.kind}>
-        <span class="when">{it.when}</span>
-        <span class="title">
-          {it.href ? <a href={it.href} target={it.href.startsWith('http') ? '_blank' : undefined} rel={it.href.startsWith('http') ? 'noopener' : undefined}>{it.title}</a> : it.title}
-          {it.sub && <span class="sub">{it.sub}</span>}
-        </span>
-        <span class="aside">{it.aside}</span>
-      </li>
-    ))}
-  </ol>
+  <section class="section">
+    <div class="section-head"><h2 class="year-head" style="border:0;padding:0;margin:0">Education</h2><a href="/cv/">Full CV →</a></div>
+    <ol class="rows">
+      {education.map((e) => (
+        <li class="row">
+          <span class="when">{e.year}</span>
+          <span class="title" style="font-size:17px">{e.title}<span class="sub">{e.institution}</span></span>
+          <span class="aside"></span>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-  <script>
-    const btns = document.querySelectorAll<HTMLButtonElement>('.tabs button');
-    const rows = document.querySelectorAll<HTMLElement>('#feed .row');
-    btns.forEach((b) =>
-      b.addEventListener('click', () => {
-        btns.forEach((x) => x.classList.toggle('on', x === b));
-        const f = b.dataset.filter;
-        rows.forEach((r) => (r.hidden = f !== 'all' && r.dataset.kind !== f));
-      })
-    );
-  </script>
+  <section class="section">
+    <div class="section-head"><h2 class="year-head" style="border:0;padding:0;margin:0">Contact</h2></div>
+    <p class="meta" style="font-size:13px;line-height:2">
+      <a href={`mailto:${site.email}`}>{site.email}</a><br />
+      {site.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></>)}
+    </p>
+  </section>
 </Base>

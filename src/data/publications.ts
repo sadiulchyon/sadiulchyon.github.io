@@ -26,9 +26,9 @@ export const publications: Pub[] = [
   {
     title: 'River sand and gravel mining: Global drivers, impacts, and pathways for sustainable management',
     authors: 'Park, E., Hackney, C. R., Tran, D. D., Bendixen, M., Best, J., Yuen, K. W., Runeckles, H., Chyon, M. S. A., et al.',
-    venue: 'Reviews of Geophysics',
+    venue: 'Reviews of Geophysics 64, e2024RG000868',
     year: 2026,
-    status: 'In press',
+    url: 'https://doi.org/10.1029/2024RG000868',
     kind: 'journal',
   },
   {
@@ -50,7 +50,15 @@ export const publications: Pub[] = [
     authors: 'Chyon, M. S. A., Best, J., et al.',
     venue: 'Water Resources Research',
     year: 2026,
-    status: 'In prep.',
+    status: 'In review',
+    kind: 'other',
+  },
+  {
+    title: 'The impunity trap: Recognized harm without regulatory consequence in Bangladesh’s river sand economy',
+    authors: 'Chyon, M. S. A., et al.',
+    venue: 'Global Environmental Change',
+    year: 2026,
+    status: 'In review',
     kind: 'other',
   },
   {
