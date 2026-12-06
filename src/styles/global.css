@@ -283,3 +283,4 @@ img { max-width: 100%; display: block; }
   .lb-prev, .lb-next { display: none; }
 }
 .intro { margin-bottom: 8px; } .intro p:first-child { font-size: 22px; line-height: 1.5; color: var(--fg); }
+.more-btn { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); background: none; border: 0; padding: 0; cursor: pointer; } .more-btn:hover { color: var(--fg); } .row[hidden] { display: none; }

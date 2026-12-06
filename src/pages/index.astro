@@ -16,8 +16,8 @@ const education = (cv.find((s) => s.title === 'Education')?.contents ?? []) as {
   <section class="section">
     <div class="section-head"><h2 class="year-head" style="border:0;padding:0;margin:0">News</h2></div>
     <ol class="rows">
-      {news.map((n) => (
-        <li class="row">
+      {news.map((n, i) => (
+        <li class={`row${i >= 8 ? ' more' : ''}`} hidden={i >= 8}>
           <span class="when">{n.when}</span>
           <span class="title" style="font-size:17px">
             {n.href ? <a href={n.href} target="_blank" rel="noopener">{n.text}</a> : n.text}
@@ -26,6 +26,13 @@ const education = (cv.find((s) => s.title === 'Education')?.contents ?? []) as {
         </li>
       ))}
     </ol>
+    {news.length > 8 && <button class="more-btn" id="more-news" type="button">Show all {news.length} →</button>}
+    <script>
+      document.getElementById('more-news')?.addEventListener('click', (e) => {
+        document.querySelectorAll<HTMLElement>('.row.more').forEach((r) => (r.hidden = false));
+        (e.currentTarget as HTMLElement).remove();
+      });
+    </script>
   </section>
 
   <section class="section">
