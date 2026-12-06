@@ -1,16 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { news } from '../data/news';
-import { site } from '../data/site';
-import cv from '../data/cv.json';
 
-const education = (cv.find((s) => s.title === 'Education')?.contents ?? []) as { title: string; institution: string; year: string }[];
 ---
 <Base>
   <section class="prose intro">
     <p>I am a fluvial geomorphologist. I study how sand and gravel mining reshapes rivers, and what that means for the communities who live along them, using remote sensing, spatial statistics, and fieldwork.</p>
     <p>I recently completed my PhD in Geography &amp; GIScience at the University of Illinois Urbana-Champaign, advised by <strong>Jim Best</strong>. In January 2027 I join the <strong>University of Tennessee, Knoxville</strong> as a Postdoctoral Research Associate with <strong>Anner Paldor</strong>, working on sediment routing, groundwater, and marsh elevation along the eastern Gulf of Mexico.</p>
-    <p>Before graduate school I spent four years as a civil engineer with the Bangladesh Water Development Board, designing riverbank protection and modeling catchments. My research lives on the <a href="/research/">Research</a> page, and my papers on <a href="/publications/">Papers</a>.</p>
+    <p>Before graduate school I spent four years as a civil engineer with the Bangladesh Water Development Board, designing riverbank protection and modeling catchments. More on the <a href="/research/">Research</a> page.</p>
   </section>
 
   <section class="section">
@@ -35,24 +32,5 @@ const education = (cv.find((s) => s.title === 'Education')?.contents ?? []) as {
     </script>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2 class="year-head" style="border:0;padding:0;margin:0">Education</h2><a href="/cv/">Full CV →</a></div>
-    <ol class="rows">
-      {education.map((e) => (
-        <li class="row">
-          <span class="when">{e.year}</span>
-          <span class="title" style="font-size:17px">{e.title}<span class="sub">{e.institution}</span></span>
-          <span class="aside"></span>
-        </li>
-      ))}
-    </ol>
-  </section>
 
-  <section class="section">
-    <div class="section-head"><h2 class="year-head" style="border:0;padding:0;margin:0">Contact</h2></div>
-    <p class="meta" style="font-size:13px;line-height:2">
-      <a href={`mailto:${site.email}`}>{site.email}</a><br />
-      {site.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></>)}
-    </p>
-  </section>
 </Base>

@@ -15,9 +15,7 @@ export const site = {
   ],
   nav: [
     { key: 'R', label: 'Research', href: '/research/' },
-    { key: 'P', label: 'Papers', href: '/publications/' },
     { key: 'B', label: 'Blog', href: '/blog/' },
-    { key: 'C', label: 'CV', href: '/cv/' },
     { key: 'M', label: 'Memories', href: '/memories/' },
   ],
 };

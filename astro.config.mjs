@@ -8,7 +8,9 @@ export default defineConfig({
   // Keep links from the old Jekyll site working.
   redirects: {
     '/projects/': '/research/',
-    '/portfolio/': '/cv/',
-    '/repos/': '/cv/',
+    '/publications/': '/research/#papers',
+    '/cv/': '/files/cv_chyon_jan2025.pdf',
+    '/portfolio/': '/files/cv_chyon_jan2025.pdf',
+    '/repos/': '/files/cv_chyon_jan2025.pdf',
   },
 });

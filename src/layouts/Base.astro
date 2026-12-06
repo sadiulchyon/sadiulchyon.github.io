@@ -9,10 +9,9 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
-  blurb?: string;
   wide?: boolean;
 }
-const { title, description = site.description, blurb, wide = false } = Astro.props;
+const { title, description = site.description, wide = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · River geomorphology & remote sensing`;
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -53,14 +52,13 @@ const year = new Date().getFullYear();
           </a>
         ))}
       </nav>
-      <a class="btn" href={site.cv} target="_blank" rel="noopener">CV ↗</a>
+      <a class="btn" href={site.cv} target="_blank" rel="noopener" data-key="C">CV ↗</a>
     </header>
 
     <div class={`wrap page${wide ? ' wide' : ''}`}>
       {!wide && <aside class="side">
         <p class="name">{site.name}<span class="cursor" aria-hidden="true"></span></p>
         <p class="tagline">{site.tagline}</p>
-        <p class="blurb">{blurb ?? 'Fluvial geomorphologist. PhD, University of Illinois Urbana-Champaign. Incoming postdoc at the University of Tennessee, Knoxville.'}</p>
         <div class="side-meta">
           <div><a href={`mailto:${site.email}`}>{site.email}</a></div>
           <div>Urbana-Champaign, IL</div>

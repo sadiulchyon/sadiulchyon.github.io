@@ -1,6 +1,5 @@
 // Short dated updates shown on the Home page. Newest first.
 export const news: { when: string; text: string; href?: string }[] = [
-  { when: 'Jan 2027', text: 'Joining the University of Tennessee, Knoxville as a Postdoctoral Research Associate with Anner Paldor (Earth, Environmental & Planetary Sciences).' },
   { when: 'Dec 2026', text: 'Defended my PhD dissertation on sand and gravel mining in northeast Bangladesh at the University of Illinois Urbana-Champaign.' },
   { when: 'Oct 2026', text: 'Paper on the governance of Bangladesh’s river sand economy submitted to Global Environmental Change.' },
   { when: 'Oct 2026', text: 'Awarded the Beatty Fellowship.' },

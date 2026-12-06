@@ -16,13 +16,14 @@ npm run build    # static output in dist/
 | --- | --- |
 | Name, tagline, links, nav | `src/data/site.ts` |
 | Publications | `src/data/publications.ts` |
-| CV sections | `src/data/cv.json` |
+| News on Home | `src/data/news.ts` |
+| Dissertation chapters | `src/data/dissertation.ts` |
 | Memories (photos in `public/images/memories/`) | `src/data/memories.json` |
 | Research project pages | `src/content/research/*.md` |
 | Colors, fonts, spacing | `src/styles/global.css` |
-| CV PDF | `public/files/` |
+| CV PDF (linked from the CV button) | `public/files/` and `cv` in `src/data/site.ts` |
 
-Keyboard: `H` `R` `P` `B` `C` `M` jump between pages, `T` toggles light/dark.
+Keyboard: `H` `R` `B` `M` `C` jump between pages, `T` toggles light/dark.
 
 ## Deploy
 
