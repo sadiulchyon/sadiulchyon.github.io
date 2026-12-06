@@ -62,7 +62,7 @@ img { max-width: 100%; display: block; }
   padding-top: 28px;
   padding-bottom: 28px;
 }
-.logo { display: inline-flex; color: var(--accent); width: 104px; }
+.logo { display: inline-flex; color: var(--accent); width: 132px; }
 .nav { display: flex; gap: 26px; flex-wrap: wrap; }
 .nav a { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); transition: color 0.15s; }
 .nav a .k { color: var(--faint); margin-right: 6px; }
