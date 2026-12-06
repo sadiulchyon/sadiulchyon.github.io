@@ -1,0 +1,50 @@
+---
+// Someshwari River: the impact chain of sand mining and the "impunity trap" loop (10 s loop).
+const nodes = [['Sand', 'extraction'], ['River', 'change'], ['Harm to', 'communities'], ['Harm', 'recognized']];
+const X = [14, 154, 294, 434];
+---
+<svg class="ch" viewBox="0 0 560 240" role="img" aria-label="Animated diagram: sand extraction leads to river change, harm to communities, and recognized harm, which loops back to extraction with no regulatory consequence">
+  <defs>
+    <marker id="ch-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="head" />
+    </marker>
+  </defs>
+  {nodes.map(([a, b], i) => (
+    <g>
+      <rect x={X[i]} y="62" width="112" height="64" rx="6" class="box" />
+      <rect x={X[i]} y="62" width="112" height="64" rx="6" class={`hi h${i + 1}`} />
+      <text class="xt fg" x={X[i] + 56} y="89" text-anchor="middle">{a}</text>
+      <text class="xt fg" x={X[i] + 56} y="109" text-anchor="middle">{b}</text>
+    </g>
+  ))}
+  {[0, 1, 2].map((i) => <path d={`M${X[i] + 116},94 L${X[i + 1] - 6},94`} pathLength="1" class={`arr a${i + 1}`} marker-end="url(#ch-head)" />)}
+  <path d="M490,132 C490,214 70,214 70,146" pathLength="1" class="arr loop" />
+  <path d="M63,148 L70,134 L77,148 Z" class="head loophead" />
+  <text class="xt ac trap" x="280" y="228" text-anchor="middle">no regulatory consequence</text>
+  <text class="xt" x="14" y="34">1988–2025 · physical change and governance</text>
+</svg>
+<style>
+  .box { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .hi { fill: var(--accent); fill-opacity: 0.14; stroke: var(--accent); stroke-width: 1.5; opacity: 0; }
+  .h1 { animation: ch-h1 10s infinite; } .h2 { animation: ch-h2 10s infinite; } .h3 { animation: ch-h3 10s infinite; } .h4 { animation: ch-h4 10s infinite; }
+  .arr { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  .a1 { animation: ch-a1 10s infinite; } .a2 { animation: ch-a2 10s infinite; } .a3 { animation: ch-a3 10s infinite; }
+  .loop { animation: ch-loop 10s infinite; }
+  .head { fill: var(--accent); }
+  .trap { opacity: 0; animation: ch-trap 10s infinite; }
+  .loophead { opacity: 0; animation: ch-lh 10s infinite; }
+  @keyframes ch-lh { 0%, 79% { opacity: 0; } 80%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes ch-h1 { 0% { opacity: 0; } 4%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes ch-h2 { 0%, 18% { opacity: 0; } 22%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes ch-h3 { 0%, 36% { opacity: 0; } 40%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes ch-h4 { 0%, 54% { opacity: 0; } 58%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes ch-a1 { 0%, 7% { stroke-dashoffset: 1; opacity: 0; } 8% { stroke-dashoffset: 1; opacity: 1; } 18%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes ch-a2 { 0%, 26% { stroke-dashoffset: 1; opacity: 0; } 27% { opacity: 1; stroke-dashoffset: 1; } 36%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes ch-a3 { 0%, 44% { stroke-dashoffset: 1; opacity: 0; } 45% { opacity: 1; stroke-dashoffset: 1; } 54%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes ch-loop { 0%, 62% { stroke-dashoffset: 1; opacity: 0; } 63% { opacity: 1; stroke-dashoffset: 1; } 80%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes ch-trap { 0%, 74% { opacity: 0; } 80%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hi, .arr, .trap, .loophead { animation: none; opacity: 1; }
+    .arr { stroke-dashoffset: 0; }
+  }
+</style>

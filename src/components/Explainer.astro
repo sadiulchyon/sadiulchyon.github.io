@@ -1,0 +1,23 @@
+---
+// One animated explainer figure per research project (see src/data/projects.ts).
+import Lubha from './explainers/Lubha.astro';
+import Chain from './explainers/Chain.astro';
+import Mapping from './explainers/Mapping.astro';
+import BedLowering from './explainers/BedLowering.astro';
+import Flood from './explainers/Flood.astro';
+import Breakwater from './explainers/Breakwater.astro';
+interface Props { figure: string; caption?: string }
+const { figure, caption } = Astro.props;
+const figs = { lubha: Lubha, chain: Chain, mapping: Mapping, bedlowering: BedLowering, flood: Flood, breakwater: Breakwater } as const;
+const Fig = figs[figure as keyof typeof figs];
+---
+<figure class="explainer">
+  <Fig />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<script>
+  // SMIL animations ignore the CSS reduced-motion query, so pause them at a representative frame.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<SVGSVGElement>('.explainer svg').forEach((s) => { s.pauseAnimations(); s.setCurrentTime(5.2); });
+  }
+</script>

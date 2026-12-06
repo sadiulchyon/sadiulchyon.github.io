@@ -1,0 +1,64 @@
+---
+// Flood risk, Arial Khan floodplain: water rises from the baseline to the 2080s while hazard grows,
+// vulnerability falls, and the low-risk area expands (9 s loop, SMIL).
+const terrain = 'M12,118 C30,118 40,176 60,178 C80,178 90,134 110,131 L200,138 L260,127 L336,110';
+const ground = terrain + ' L336,240 L12,240 Z';
+const sky = 'M12,0 L336,0 L336,110 L260,127 L200,138 L110,131 C90,134 80,178 60,178 C40,176 30,118 12,118 Z';
+const houses = [[150, 134], [205, 137], [262, 126], [312, 115]];
+const kt = '0;0.15;0.55;0.85;1';
+const dur = '9s';
+const bars = [
+  { label: 'flood hazard', y: 82, from: 70, to: 130, cls: 'hz' },
+  { label: 'vulnerability', y: 138, from: 120, to: 70, cls: 'vu' },
+  { label: 'low-risk area', y: 194, from: 109, to: 155, cls: 'lr' },
+];
+---
+<svg class="fl" viewBox="0 0 560 240" role="img" aria-label="Animated diagram: from the baseline to the 2080s, flood water rises, vulnerability falls, and the low-risk area grows from 62% to 85 to 91%">
+  <defs><clipPath id="fl-sky"><path d={sky} /></clipPath></defs>
+  <text class="xt fg" x="14" y="32" opacity="1">Baseline
+    <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="1;0;1" keyTimes="0;0.25;0.92" calcMode="discrete" />
+  </text>
+  <text class="xt fg" x="14" y="32" opacity="0">2080s · RCP 2.6 / 8.5
+    <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="0;1;0" keyTimes="0;0.25;0.92" calcMode="discrete" />
+  </text>
+  <rect x="12" y="150" width="324" height="80" class="water">
+    <animate attributeName="y" dur={dur} repeatCount="indefinite" values="150;150;122;122;150" keyTimes={kt} />
+  </rect>
+  <path d={ground} class="ground" />
+  <path d={ground} class="tint" />
+  <path d={terrain} class="edge" />
+  {houses.map(([x, y]) => <path d={`M${x - 7},${y} L${x - 7},${y - 10} L${x},${y - 17} L${x + 7},${y - 10} L${x + 7},${y} Z`} class="house" />)}
+  <g clip-path="url(#fl-sky)">
+    <rect x="12" y="150" width="324" height="80" class="water top">
+      <animate attributeName="y" dur={dur} repeatCount="indefinite" values="150;150;122;122;150" keyTimes={kt} />
+    </rect>
+  </g>
+  {bars.map((b) => (
+    <g>
+      <text class="xt" x="372" y={b.y - 10}>{b.label}</text>
+      <rect x="372" y={b.y} width="176" height="12" class="track" />
+      <rect x="372" y={b.y} width={b.from} height="12" class={`fill ${b.cls}`}>
+        <animate attributeName="width" dur={dur} repeatCount="indefinite" values={`${b.from};${b.from};${b.to};${b.to};${b.from}`} keyTimes={kt} />
+      </rect>
+    </g>
+  ))}
+  <text class="xt fg pct" x="548" y="184" text-anchor="end" opacity="1">62%
+    <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="1;0;1" keyTimes="0;0.35;0.92" calcMode="discrete" />
+  </text>
+  <text class="xt fg pct" x="548" y="184" text-anchor="end" opacity="0">85–91%
+    <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="0;1;0" keyTimes="0;0.35;0.92" calcMode="discrete" />
+  </text>
+</svg>
+<style>
+  .water { fill: var(--water); fill-opacity: 0.6; }
+  .water.top { fill-opacity: 0.45; }
+  .ground { fill: var(--bg); }
+  .tint { fill: var(--sand); fill-opacity: 0.16; }
+  .edge { fill: none; stroke: var(--fg); stroke-opacity: 0.7; stroke-width: 2; }
+  .house { fill: var(--fg); fill-opacity: 0.85; }
+  .track { fill: var(--line); }
+  .fill { fill: var(--accent); }
+  .hz { fill: var(--water); }
+  .vu { fill: var(--sand); }
+  .pct { font-size: 14px; }
+</style>

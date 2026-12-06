@@ -5,6 +5,8 @@
   --faint: #6b6a64;
   --line: rgba(250, 249, 245, 0.12);
   --accent: #7cc4b8;
+  --water: #6f9fc6;
+  --sand: #cda86a;
   --serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --side: 320px;
@@ -19,6 +21,8 @@
   --faint: #8a8981;
   --line: rgba(20, 20, 19, 0.12);
   --accent: #2f7d72;
+  --water: #3f78a8;
+  --sand: #a97f3a;
   color-scheme: light;
 }
 
@@ -312,4 +316,35 @@ img { max-width: 100%; display: block; }
   .site-footer { row-gap: 6px; padding-bottom: 28px; }
   .site-footer .elsewhere { gap: 0 22px; }
   .site-footer .elsewhere a, .theme-toggle { display: inline-block; padding: 9px 0; }
+}
+
+/* Research projects */
+.project { padding: 40px 0 44px; border-top: 1px solid var(--line); }
+.project:first-of-type { margin-top: 8px; }
+.project-title { font-size: 28px; font-weight: 500; line-height: 1.2; margin: 8px 0 14px; }
+.project-title a:hover { color: var(--accent); }
+.project-brief p { font-size: 18px; line-height: 1.65; margin: 0 0 12px; }
+.explainer { margin: 22px 0 6px; }
+.explainer svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 2.5%, transparent); }
+.explainer figcaption { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+.xt { font-family: var(--mono); font-size: 15px; fill: var(--muted); }
+.xt.fg { fill: var(--fg); }
+.xt.ac { fill: var(--accent); }
+.outputs { margin-top: 26px; }
+.outputs .label { margin: 0 0 6px; font-weight: 400; }
+.outputs ul { list-style: none; margin: 0; padding: 0; }
+.outputs li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.out-kind { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 4px; }
+.out-body { font-size: 17px; line-height: 1.45; }
+.out-body a:hover { color: var(--accent); }
+.out-body .sub { display: block; font-size: 15px; color: var(--muted); margin-top: 3px; }
+.more-link { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.more-link:hover { color: var(--fg); }
+@media (max-width: 600px) {
+  .project { padding: 32px 0 36px; }
+  .project-title { font-size: 24px; }
+  .project-brief p { font-size: 17px; }
+  .outputs li { grid-template-columns: 1fr; row-gap: 2px; }
+  .out-kind { padding-top: 0; }
+  .more-link { padding: 10px 0; margin-top: 8px; }
 }

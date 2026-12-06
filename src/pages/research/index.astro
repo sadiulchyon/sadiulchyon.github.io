@@ -1,65 +1,72 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import { dissertation as d } from '../../data/dissertation';
-import { publications } from '../../data/publications';
+import Explainer from '../../components/Explainer.astro';
+import { projects, type Output } from '../../data/projects';
+import { publications, type Pub } from '../../data/publications';
 
-const inDissertation = new Set(d.chapters.map((c) => c.slug).filter(Boolean));
-const projects = (await getCollection('research'))
-  .filter((p) => !inDissertation.has(p.id))
-  .sort((a, b) => a.data.order - b.data.order);
-const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const findPub = (start: string) => {
+  const p = publications.find((x) => x.title.startsWith(start));
+  if (!p) throw new Error(`No publication starts with "${start}"`);
+  return p;
+};
+const used = new Set<Pub>();
+const resolve = (o: Output) => {
+  if ('pub' in o) {
+    const p = findPub(o.pub);
+    used.add(p);
+    const kind = p.status ?? (p.kind === 'conference' ? 'Paper' : p.kind === 'journal' ? 'Article' : 'Paper');
+    return { kind, title: p.title, venue: p.venue, year: p.year, url: p.url };
+  }
+  return o;
+};
+const cards = projects.map((p) => ({ ...p, outs: p.outputs.map(resolve) }));
+const others = publications.filter((p) => !used.has(p)).sort((a, b) => b.year - a.year);
 const me = (s: string) => s.replace('Chyon, M. S. A.', '<strong class="me">Chyon, M. S. A.</strong>');
 ---
-<Base title="Research" description="Research and publications on sand and gravel mining, river change, and flood risk.">
+<Base title="Research" description="Research projects on sand and gravel mining, river change, and flood risk, with their papers and presentations.">
   <h1 class="page-title">Research</h1>
-  <p class="lede">Rivers, sediment, and the people who depend on both.</p>
+  <p class="lede">Rivers, sediment, and the people who depend on both. My PhD followed sand and gravel mining in northeast Bangladesh from regional maps down to single rivers and the communities along them.</p>
 
-  <section class="section">
-    <h2 class="year-head">Dissertation</h2>
-    <div style="padding:20px 0 4px">
-      <h3 style="font-size:24px;font-weight:500;line-height:1.25;margin:0 0 10px">{d.title}</h3>
-      <p style="color:var(--muted);font-size:17px;margin:0">{d.summary}</p>
-    </div>
-    <ol class="rows">
-      {d.chapters.map((c) => (
-        <li class="row two">
-          <span class="title" style="font-size:17px">{c.slug ? <a href={`/research/${c.slug}/`}>{c.title}</a> : c.title}</span>
-          <span class="aside">{c.slug ? '→' : ''}</span>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="section">
-    <h2 class="year-head">Other projects</h2>
-    <ol class="rows">
-      {projects.map((p) => (
-        <li class="row">
-          <span class="when">{p.data.year}</span>
-          <span class="title" style="font-size:17px"><a href={`/research/${p.id}/`}>{p.data.title}</a><span class="sub">{p.data.description}</span></span>
-          <span class="aside">→</span>
-        </li>
-      ))}
-    </ol>
-  </section>
+  {cards.map((p) => (
+    <article class="project" id={p.id}>
+      <div class="meta">{p.where}</div>
+      <h2 class="project-title">{p.page ? <a href={`/research/${p.page}/`}>{p.title}</a> : p.title}</h2>
+      <div class="project-brief">{p.brief.map((t) => <p>{t}</p>)}</div>
+      <Explainer figure={p.figure} caption={p.caption} />
+      {p.outs.length > 0 && (
+        <div class="outputs">
+          <h3 class="label">Outputs</h3>
+          <ul>
+            {p.outs.map((o) => (
+              <li>
+                <span class="out-kind">{o.kind}</span>
+                <span class="out-body">
+                  {o.url ? <a href={o.url} target="_blank" rel="noopener">{o.title}</a> : o.title}
+                  <span class="sub">{o.venue}, {o.year}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {p.page && <a class="more-link" href={`/research/${p.page}/`}>More on this project →</a>}
+    </article>
+  ))}
 
   <section class="section" id="papers">
-    <h2 class="year-head">Papers</h2>
+    <h2 class="year-head">Other publications</h2>
     <ol class="rows">
-      {years.flatMap((y) =>
-        publications.filter((p) => p.year === y).map((p) => (
-          <li class="row">
-            <span class="when">{y}</span>
-            <span class="title" style="font-size:17px">
-              {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
-              <span class="sub" set:html={me(p.authors)} />
-              <span class="sub" style="margin-top:0"><em>{p.venue}</em></span>
-            </span>
-            <span class="aside">{p.status ?? ''}</span>
-          </li>
-        ))
-      )}
+      {others.map((p) => (
+        <li class="row">
+          <span class="when">{p.year}</span>
+          <span class="title" style="font-size:17px">
+            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
+            <span class="sub" set:html={me(p.authors)} />
+            <span class="sub" style="margin-top:0"><em>{p.venue}</em></span>
+          </span>
+          <span class="aside">{p.status ?? ''}</span>
+        </li>
+      ))}
     </ol>
   </section>
 </Base>

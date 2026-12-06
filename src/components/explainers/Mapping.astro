@@ -1,0 +1,70 @@
+---
+// Mapping mining from space: a scan detects sand-transport vessels in a satellite tile,
+// then detections build an extraction-intensity series (8 s loop, SMIL so the reveal stays in sync).
+const boats = [[52, 141, -14], [98, 136, 8], [142, 156, 12], [188, 150, -18], [232, 132, -28], [276, 112, -16], [318, 101, -6]];
+const bars = [26, 40, 34, 58, 72, 64, 90, 82];
+const dur = '8s';
+---
+<svg class="mp" viewBox="0 0 560 240" role="img" aria-label="Animated diagram: a scan detects sand-transport vessels in satellite imagery and builds an extraction-intensity time series">
+  <defs>
+    <clipPath id="mp-tile"><rect x="12" y="44" width="330" height="180" rx="4" /></clipPath>
+    <clipPath id="mp-found">
+      <rect x="12" y="40" width="0" height="190">
+        <animate attributeName="width" dur={dur} repeatCount="indefinite" values="0;0;330;330" keyTimes="0;0.06;0.62;1" />
+      </rect>
+    </clipPath>
+    <clipPath id="mp-grow">
+      <rect x="372" y="40" width="0" height="190">
+        <animate attributeName="width" dur={dur} repeatCount="indefinite" values="0;0;0;176;176" keyTimes="0;0.06;0.3;0.8;1" />
+      </rect>
+    </clipPath>
+    <linearGradient id="mp-beam" x1="0" x2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0" />
+      <stop offset="1" stop-color="currentColor" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+  <text class="xt" x="14" y="32">satellite imagery</text>
+  <text class="xt" x="372" y="32">extraction intensity</text>
+  <g clip-path="url(#mp-tile)">
+    <rect x="12" y="44" width="330" height="180" class="land" />
+    <path d="M0,152 C80,124 150,178 220,142 S300,92 352,102" class="river" />
+    <ellipse cx="120" cy="166" rx="22" ry="6" class="bar" /><ellipse cx="250" cy="148" rx="18" ry="5" class="bar" /><ellipse cx="300" cy="96" rx="16" ry="4" class="bar" />
+    {boats.map(([x, y, r]) => <rect x={x - 5} y={y - 2.5} width="10" height="5" rx="1" class="boat" transform={`rotate(${r} ${x} ${y})`} />)}
+    <g class="beam">
+      <rect x="-28" y="44" width="30" height="180" fill="url(#mp-beam)" />
+      <line x1="2" y1="44" x2="2" y2="224" class="beamline" />
+      <animateTransform attributeName="transform" type="translate" dur={dur} repeatCount="indefinite" values="12 0;12 0;342 0;342 0" keyTimes="0;0.06;0.62;1" />
+      <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.06;0.6;0.66;1" />
+    </g>
+  </g>
+  <rect x="12" y="44" width="330" height="180" rx="4" class="frame" />
+  <g clip-path="url(#mp-found)">
+    <g class="found">
+      {boats.map(([x, y]) => <rect x={x - 11} y={y - 9} width="22" height="18" class="det" />)}
+      <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.9;0.97;1" />
+    </g>
+  </g>
+  <text class="xt arrowx" x="350" y="140">→</text>
+  <line x1="372" y1="214" x2="548" y2="214" class="axis" />
+  <g clip-path="url(#mp-grow)">
+    <g>
+      {bars.map((h, i) => <rect x={378 + i * 21} y={214 - h * 1.5} width="14" height={h * 1.5} class="bar2" />)}
+      <animate attributeName="opacity" dur={dur} repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.9;0.97;1" />
+    </g>
+  </g>
+  <text class="xt small" x="548" y="232" text-anchor="end">time →</text>
+</svg>
+<style>
+  .mp { color: var(--accent); }
+  .land { fill: var(--fg); fill-opacity: 0.05; }
+  .frame { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .river { fill: none; stroke: var(--water); stroke-width: 30; stroke-opacity: 0.75; }
+  .bar { fill: var(--sand); fill-opacity: 0.55; }
+  .boat { fill: var(--fg); fill-opacity: 0.9; }
+  .beamline { stroke: var(--accent); stroke-width: 2; }
+  .det { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .axis { stroke: var(--line); stroke-width: 1.5; }
+  .bar2 { fill: var(--accent); fill-opacity: 0.75; }
+  .small { font-size: 12px; fill: var(--faint); }
+  .arrowx { font-size: 18px; fill: var(--faint); }
+</style>
