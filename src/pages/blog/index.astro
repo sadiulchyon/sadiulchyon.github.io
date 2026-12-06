@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, readingTime, fmtDate } from '../../lib/blog';
+
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+---
+<Base title="Blog" description="Field notes on rivers, sediment, and geospatial science.">
+  {posts.length === 0 ? (
+    <>
+      <h1 class="page-title">Field notes</h1>
+      <p class="lede">Notes on rivers, sediment, and geospatial science.</p>
+      <p class="meta">First posts coming soon.</p>
+    </>
+  ) : (
+    <>
+      {tags.length > 1 && (
+        <nav class="tabs" aria-label="Filter by tag">
+          <button class="on" data-tag="all">All</button>
+          {tags.map((t) => <button data-tag={t}>{t}</button>)}
+        </nav>
+      )}
+      <article class="feature" data-tags={latest.data.tags.join(' ')}>
+        <div class="chips"><span class="chip solid">Latest</span>{latest.data.tags[0] && <span class="chip">{latest.data.tags[0]}</span>}</div>
+        <h2><a href={`/blog/${latest.id}/`}>{latest.data.title}</a></h2>
+        <p>{latest.data.description}</p>
+        <div class="meta">{fmtDate(latest.data.date)} · {readingTime(latest.body)} min read</div>
+      </article>
+      <ol class="rows" id="posts">
+        {rest.map((p) => (
+          <li class="row" data-tags={p.data.tags.join(' ')}>
+            <span class="when">{fmtDate(p.data.date)}</span>
+            <a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a>
+            <span class="aside">{readingTime(p.body)} min</span>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+    const items = document.querySelectorAll<HTMLElement>('[data-tags]');
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.toggle('on', x === b));
+        const t = b.dataset.tag!;
+        items.forEach((el) => (el.hidden = t !== 'all' && !el.dataset.tags!.split(' ').includes(t)));
+      })
+    );
+  </script>
+</Base>

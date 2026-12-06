@@ -22,7 +22,7 @@ npm run build    # static output in dist/
 | Colors, fonts, spacing | `src/styles/global.css` |
 | CV PDF | `public/files/` |
 
-Keyboard: `H` `R` `P` `C` `M` jump between pages, `T` toggles light/dark.
+Keyboard: `H` `R` `P` `B` `C` `M` jump between pages, `T` toggles light/dark.
 
 ## Deploy
 

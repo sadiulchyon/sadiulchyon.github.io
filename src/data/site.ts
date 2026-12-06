@@ -14,9 +14,9 @@ export const site = {
     { label: 'Facebook', href: 'https://facebook.com/Saadi.Chayon' },
   ],
   nav: [
-    { key: 'H', label: 'Home', href: '/' },
     { key: 'R', label: 'Research', href: '/research/' },
     { key: 'P', label: 'Papers', href: '/publications/' },
+    { key: 'B', label: 'Blog', href: '/blog/' },
     { key: 'C', label: 'CV', href: '/cv/' },
     { key: 'M', label: 'Memories', href: '/memories/' },
   ],

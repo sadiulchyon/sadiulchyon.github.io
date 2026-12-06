@@ -10,6 +10,5 @@ export default defineConfig({
     '/projects/': '/research/',
     '/portfolio/': '/cv/',
     '/repos/': '/cv/',
-    '/blog/': '/',
   },
 });

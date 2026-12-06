@@ -2,34 +2,111 @@
 import Base from '../layouts/Base.astro';
 import memories from '../data/memories.json';
 
-const tags = ['all', ...new Set(memories.flatMap((m) => m.tags))];
-const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+type M = { title: string; description: string; date: string; image: string; tags: string[]; width: number; height: number };
+const all = (memories as M[]).sort((a, b) => b.date.localeCompare(a.date));
+const tagCount = new Map<string, number>();
+all.forEach((m) => m.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
+const tags = ['all', ...[...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
+const years = [...new Set(all.map((m) => m.date.slice(0, 4)))];
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const ROW = 380; // target row height in px
+let i = 0;
 ---
-<Base title="Memories" description="Field days, conferences, and mountains.">
-  <h1 class="page-title">Memories</h1>
-  <p class="lede">Field days, milestones, travels, and the quiet scenes in between.</p>
+<Base title="Memories" description="Field days, conferences, and mountains." wide>
+  <header class="wide-head">
+    <h1 class="page-title">Memories</h1>
+    <p class="lede">Field days, milestones, travels, and the quiet scenes in between. Click any photo to view it full screen.</p>
+  </header>
+
   <nav class="tabs" aria-label="Filter by tag">
-    {tags.map((t, i) => <button class={i === 0 ? 'on' : undefined} data-tag={t}>{t}</button>)}
+    {tags.map((t, k) => <button class={k === 0 ? 'on' : undefined} data-tag={t}>{t}{t !== 'all' && <span style="color:var(--faint)"> {tagCount.get(t)}</span>}</button>)}
   </nav>
-  <div class="gallery">
-    {memories.map((m) => (
-      <figure data-tags={m.tags.join(' ')}>
-        <img src={m.image} alt={m.title} loading="lazy" decoding="async" />
-        <figcaption>
-          {m.title}
-          <span class="meta">{fmt(m.date)} · {m.tags.join(', ')}</span>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
+
+  {years.map((y) => {
+    const items = all.filter((m) => m.date.startsWith(y));
+    return (
+      <section class="year-block" data-year={y}>
+        <div class="year-label"><span>{y}</span><span class="count">{items.length} photos</span></div>
+        <div class="jgrid">
+          {items.map((m) => {
+            const r = m.width / m.height;
+            const idx = i++;
+            return (
+              <figure class="shot" tabindex="0" data-idx={idx} data-tags={m.tags.join(' ')}
+                style={`flex-grow:${(r * 100).toFixed(1)};flex-basis:${Math.round(r * ROW * 0.72)}px;aspect-ratio:${m.width}/${m.height}`}>
+                <img src={m.image} alt={m.title} width={m.width} height={m.height} loading={idx < 4 ? 'eager' : 'lazy'} decoding="async" />
+                <figcaption>{m.title}<span class="meta">{fmt(m.date)}</span></figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </section>
+    );
+  })}
+
+  <dialog class="lightbox" id="lb" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" data-act="close">Close [Esc]</button>
+    <button class="lb-btn lb-prev" data-act="prev" aria-label="Previous">←</button>
+    <button class="lb-btn lb-next" data-act="next" aria-label="Next">→</button>
+    <div class="lb-stage"><img id="lb-img" alt="" /></div>
+    <div class="lb-info">
+      <div><span class="t" id="lb-title"></span><span class="d" id="lb-desc"></span></div>
+      <span class="meta" id="lb-meta"></span>
+    </div>
+  </dialog>
+
+  <script is:inline type="application/json" id="mem-data" set:html={JSON.stringify(all.map((m) => ({ s: m.image, t: m.title, d: m.description, m: `${fmt(m.date)} · ${m.tags.join(', ')}` })))} />
+
   <script>
+    const data = JSON.parse(document.getElementById('mem-data')!.textContent!) as { s: string; t: string; d: string; m: string }[];
+    const lb = document.getElementById('lb') as HTMLDialogElement;
+    const img = document.getElementById('lb-img') as HTMLImageElement;
+    const shots = [...document.querySelectorAll<HTMLElement>('.shot')];
+    let cur = 0;
+    const visible = () => shots.filter((s) => !s.hidden).map((s) => Number(s.dataset.idx));
+    const show = (idx: number) => {
+      cur = idx;
+      const it = data[idx];
+      img.src = it.s; img.alt = it.t;
+      document.getElementById('lb-title')!.textContent = it.t;
+      document.getElementById('lb-desc')!.textContent = it.d;
+      document.getElementById('lb-meta')!.textContent = it.m;
+    };
+    const step = (dir: number) => {
+      const v = visible();
+      const p = v.indexOf(cur);
+      show(v[(p + dir + v.length) % v.length]);
+    };
+    shots.forEach((s) => {
+      const open = () => { show(Number(s.dataset.idx)); lb.showModal(); };
+      s.addEventListener('click', open);
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
+    });
+    lb.addEventListener('click', (e) => {
+      const act = (e.target as HTMLElement).dataset.act;
+      if (act === 'close' || e.target === lb.querySelector('.lb-stage')) lb.close();
+      if (act === 'prev') step(-1);
+      if (act === 'next') step(1);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.open) return;
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+      e.stopImmediatePropagation();
+    }, true);
+
     const btns = document.querySelectorAll<HTMLButtonElement>('.tabs button');
-    const figs = document.querySelectorAll<HTMLElement>('.gallery figure');
+    const blocks = document.querySelectorAll<HTMLElement>('.year-block');
     btns.forEach((b) =>
       b.addEventListener('click', () => {
         btns.forEach((x) => x.classList.toggle('on', x === b));
         const t = b.dataset.tag!;
-        figs.forEach((f) => (f.hidden = t !== 'all' && !f.dataset.tags!.split(' ').includes(t)));
+        shots.forEach((s) => (s.hidden = t !== 'all' && !s.dataset.tags!.split(' ').includes(t)));
+        blocks.forEach((bl) => {
+          const n = bl.querySelectorAll('.shot:not([hidden])').length;
+          bl.hidden = n === 0;
+          bl.querySelector('.count')!.textContent = `${n} photos`;
+        });
       })
     );
   </script>

@@ -10,8 +10,9 @@ interface Props {
   title?: string;
   description?: string;
   blurb?: string;
+  wide?: boolean;
 }
-const { title, description = site.description, blurb } = Astro.props;
+const { title, description = site.description, blurb, wide = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · River geomorphology & remote sensing`;
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -44,7 +45,7 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap site-header">
-      <a class="logo" href="/" aria-label="Home"><Logo /></a>
+      <a class="logo" href="/" aria-label="Home" data-key="H"><Logo /></a>
       <nav class="nav" aria-label="Primary">
         {site.nav.map((n) => (
           <a href={n.href} data-key={n.key} aria-current={isActive(n.href) ? 'page' : undefined}>
@@ -55,8 +56,8 @@ const year = new Date().getFullYear();
       <a class="btn" href={site.cv} target="_blank" rel="noopener">CV ↗</a>
     </header>
 
-    <div class="wrap page">
-      <aside class="side">
+    <div class={`wrap page${wide ? ' wide' : ''}`}>
+      {!wide && <aside class="side">
         <p class="name">{site.name}<span class="cursor" aria-hidden="true"></span></p>
         <p class="tagline">{site.tagline}</p>
         <p class="blurb">{blurb ?? 'PhD candidate in Geography & GIScience at the University of Illinois Urbana-Champaign. I study how sand and gravel mining reshapes rivers and the people who live along them.'}</p>
@@ -64,7 +65,7 @@ const year = new Date().getFullYear();
           <div><a href={`mailto:${site.email}`}>{site.email}</a></div>
           <div>Urbana-Champaign, IL</div>
         </div>
-      </aside>
+      </aside>}
       <main id="main" class="main">
         <slot />
       </main>
@@ -88,7 +89,7 @@ const year = new Date().getFullYear();
       document.getElementById('theme-toggle')?.addEventListener('click', toggle);
 
       const routes: Record<string, string> = {};
-      document.querySelectorAll<HTMLAnchorElement>('.nav a[data-key]').forEach((a) => {
+      document.querySelectorAll<HTMLAnchorElement>('a[data-key]').forEach((a) => {
         routes[a.dataset.key!.toLowerCase()] = a.href;
       });
       document.addEventListener('keydown', (e) => {

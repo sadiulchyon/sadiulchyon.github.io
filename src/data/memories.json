@@ -8,7 +8,9 @@
       "travel",
       "mountains",
       "milestone"
-    ]
+    ],
+    "width": 960,
+    "height": 901
   },
   {
     "title": "A quiet moment",
@@ -17,7 +19,9 @@
     "image": "/images/memories/655142413_10236982344592665_1980642072563167243_n.jpg",
     "tags": [
       "milestone"
-    ]
+    ],
+    "width": 1473,
+    "height": 1473
   },
   {
     "title": "Autumn walk",
@@ -26,7 +30,9 @@
     "image": "/images/memories/592383025_10235388041056073_971083788482154081_n.jpg",
     "tags": [
       "milestone"
-    ]
+    ],
+    "width": 1320,
+    "height": 1321
   },
   {
     "title": "Stream crossing with friends",
@@ -37,7 +43,9 @@
       "travel",
       "mountains",
       "milestone"
-    ]
+    ],
+    "width": 1536,
+    "height": 2048
   },
   {
     "title": "A high mountain lake",
@@ -47,7 +55,9 @@
     "tags": [
       "travel",
       "mountains"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "Above an alpine lake",
@@ -57,7 +67,9 @@
     "tags": [
       "travel",
       "mountains"
-    ]
+    ],
+    "width": 2048,
+    "height": 1334
   },
   {
     "title": "Sunset over the tide pools",
@@ -67,7 +79,9 @@
     "tags": [
       "travel",
       "coast"
-    ]
+    ],
+    "width": 2048,
+    "height": 1152
   },
   {
     "title": "Waves against the rocky shore",
@@ -77,7 +91,9 @@
     "tags": [
       "travel",
       "coast"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "A break on the coastal trail",
@@ -87,7 +103,9 @@
     "tags": [
       "travel",
       "coast"
-    ]
+    ],
+    "width": 960,
+    "height": 720
   },
   {
     "title": "Fieldwork along the Atlantic coast",
@@ -97,7 +115,9 @@
     "tags": [
       "fieldwork",
       "coast"
-    ]
+    ],
+    "width": 970,
+    "height": 2048
   },
   {
     "title": "Sea thrift on the coastal rock",
@@ -107,7 +127,9 @@
     "tags": [
       "fieldwork",
       "coast"
-    ]
+    ],
+    "width": 2048,
+    "height": 1472
   },
   {
     "title": "Driving through Grand Teton",
@@ -117,7 +139,9 @@
     "tags": [
       "travel",
       "mountains"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "Biking beneath the Tetons",
@@ -127,7 +151,9 @@
     "tags": [
       "travel",
       "mountains"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "Stargazing at a desert camp",
@@ -136,7 +162,9 @@
     "image": "/images/memories/497506998_10232614289474017_968199380894279992_n.jpg",
     "tags": [
       "travel"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "A group hike through Yosemite",
@@ -147,7 +175,9 @@
       "travel",
       "yosemite",
       "milestone"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "Alpenglow on Half Dome",
@@ -157,7 +187,9 @@
     "tags": [
       "travel",
       "yosemite"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "Twilight over El Capitan",
@@ -167,7 +199,9 @@
     "tags": [
       "travel",
       "yosemite"
-    ]
+    ],
+    "width": 2048,
+    "height": 1536
   },
   {
     "title": "Golden hour on Powell Street",
@@ -177,7 +211,9 @@
     "tags": [
       "conference",
       "travel"
-    ]
+    ],
+    "width": 1540,
+    "height": 2048
   },
   {
     "title": "AGU Fall Meeting with labmates",
@@ -187,7 +223,9 @@
     "tags": [
       "conference",
       "milestone"
-    ]
+    ],
+    "width": 2048,
+    "height": 2048
   },
   {
     "title": "Chicago Riverwalk at night",
@@ -197,7 +235,9 @@
     "tags": [
       "conference",
       "travel"
-    ]
+    ],
+    "width": 1280,
+    "height": 960
   },
   {
     "title": "Installing Perforated Vertical Drains",
@@ -207,6 +247,8 @@
     "tags": [
       "fieldwork",
       "engineering"
-    ]
+    ],
+    "width": 1145,
+    "height": 859
   }
 ]
