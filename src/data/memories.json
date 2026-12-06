@@ -1,5 +1,29 @@
 [
   {
+    "title": "Snow peaks over the fjord",
+    "description": "Glaciated peaks rising straight out of the water on a fjord cruise in Alaska.",
+    "date": "2025-06-16",
+    "image": "/images/memories/alaska-fjord-peaks.jpg",
+    "tags": [
+      "travel",
+      "mountains"
+    ],
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "title": "A hanging glacier valley",
+    "description": "Forested slopes and a snow-filled valley above an Alaskan fjord.",
+    "date": "2025-06-16",
+    "image": "/images/memories/alaska-fjord-valley.jpg",
+    "tags": [
+      "travel",
+      "mountains"
+    ],
+    "width": 2000,
+    "height": 1500
+  },
+  {
     "title": "Above the snow line",
     "description": "Sitting above the treeline with snow-covered peaks behind.",
     "date": "2024-10-03",
@@ -33,6 +57,30 @@
     ],
     "width": 1320,
     "height": 1321
+  },
+  {
+    "title": "Peak above the treeline",
+    "description": "A granite peak and clearing clouds over a Colorado valley.",
+    "date": "2024-08-10",
+    "image": "/images/memories/colorado-peak.jpg",
+    "tags": [
+      "travel",
+      "mountains"
+    ],
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "title": "On the trail",
+    "description": "Hiking toward the peaks on a high Colorado trail.",
+    "date": "2024-08-10",
+    "image": "/images/memories/colorado-trail.jpg",
+    "tags": [
+      "travel",
+      "mountains"
+    ],
+    "width": 1500,
+    "height": 2000
   },
   {
     "title": "Stream crossing with friends",
@@ -154,6 +202,78 @@
     ],
     "width": 2048,
     "height": 1536
+  },
+  {
+    "title": "Sea cliffs, west of Ireland",
+    "description": "Layered cliffs stepping out into the Atlantic under a grey sky.",
+    "date": "2024-05-17",
+    "image": "/images/memories/ireland-sea-cliffs.jpg",
+    "tags": [
+      "travel",
+      "coast"
+    ],
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "title": "Across the limestone",
+    "description": "A line of walkers crossing bare limestone on the Irish coast.",
+    "date": "2024-05-16",
+    "image": "/images/memories/ireland-limestone.jpg",
+    "tags": [
+      "travel",
+      "coast"
+    ],
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "title": "The Someshwari from above",
+    "description": "Drone view of the braided, heavily mined Someshwari River channel, northeast Bangladesh.",
+    "date": "2024-03-04",
+    "image": "/images/memories/someshwari-drone-braided.jpg",
+    "tags": [
+      "fieldwork",
+      "rivers"
+    ],
+    "width": 2000,
+    "height": 1125
+  },
+  {
+    "title": "Afternoon light over the mining reach",
+    "description": "Sun glinting off pits and pools left by sand extraction along the Someshwari River.",
+    "date": "2024-03-03",
+    "image": "/images/memories/someshwari-drone-sunlit.jpg",
+    "tags": [
+      "fieldwork",
+      "rivers"
+    ],
+    "width": 2000,
+    "height": 1125
+  },
+  {
+    "title": "Sunset on the river",
+    "description": "A lone boatman crossing at dusk at the end of a field day in northeast Bangladesh.",
+    "date": "2024-03-03",
+    "image": "/images/memories/bd-sunset-boat.jpg",
+    "tags": [
+      "fieldwork",
+      "rivers"
+    ],
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "title": "A sand-sieving rig",
+    "description": "Bamboo sieving towers sorting extracted sand and gravel by grain size.",
+    "date": "2024-03-03",
+    "image": "/images/memories/bd-sand-sieve.jpg",
+    "tags": [
+      "fieldwork",
+      "rivers"
+    ],
+    "width": 2000,
+    "height": 1500
   },
   {
     "title": "Stargazing at a desert camp",
