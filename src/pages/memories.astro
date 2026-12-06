@@ -9,13 +9,12 @@ all.forEach((m) => m.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) 
 const tags = ['all', ...[...tagCount.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
 const years = [...new Set(all.map((m) => m.date.slice(0, 4)))];
 const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const ROW = 380; // target row height in px
 let i = 0;
 ---
 <Base title="Memories" description="Field days, conferences, and mountains." wide>
   <header class="wide-head">
     <h1 class="page-title">Memories</h1>
-    <p class="lede">Field days, milestones, travels, and the quiet scenes in between. Click any photo to view it full screen.</p>
+    <p class="lede">Field days, milestones, travels, and the quiet scenes in between. Tap or click any photo to view it full screen.</p>
   </header>
 
   <nav class="tabs" aria-label="Filter by tag">
@@ -26,14 +25,14 @@ let i = 0;
     const items = all.filter((m) => m.date.startsWith(y));
     return (
       <section class="year-block" data-year={y}>
-        <div class="year-label"><span>{y}</span><span class="count">{items.length} photos</span></div>
+        <div class="year-label"><span>{y}</span><span class="count">{items.length} {items.length === 1 ? 'photo' : 'photos'}</span></div>
         <div class="jgrid">
           {items.map((m) => {
             const r = m.width / m.height;
             const idx = i++;
             return (
               <figure class="shot" tabindex="0" data-idx={idx} data-tags={m.tags.join(' ')}
-                style={`flex-grow:${(r * 100).toFixed(1)};flex-basis:${Math.round(r * ROW * 0.72)}px;aspect-ratio:${m.width}/${m.height}`}>
+                style={`--r:${r.toFixed(3)};flex-grow:${(r * 100).toFixed(1)};aspect-ratio:${m.width}/${m.height}`}>
                 <img src={m.image} alt={m.title} width={m.width} height={m.height} loading={idx < 4 ? 'eager' : 'lazy'} decoding="async" />
                 <figcaption>{m.title}<span class="meta">{fmt(m.date)}</span></figcaption>
               </figure>
@@ -45,7 +44,7 @@ let i = 0;
   })}
 
   <dialog class="lightbox" id="lb" aria-label="Photo viewer">
-    <button class="lb-btn lb-close" data-act="close">Close [Esc]</button>
+    <button class="lb-btn lb-close" data-act="close">Close<span class="key-hint"> [Esc]</span></button>
     <button class="lb-btn lb-prev" data-act="prev" aria-label="Previous">←</button>
     <button class="lb-btn lb-next" data-act="next" aria-label="Next">→</button>
     <div class="lb-stage"><img id="lb-img" alt="" /></div>
@@ -88,6 +87,14 @@ let i = 0;
       if (act === 'prev') step(-1);
       if (act === 'next') step(1);
     });
+    // Phones: swipe left/right to move between photos, swipe down to close.
+    let x0 = 0, y0 = 0;
+    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+      else if (dy > 90 && dy > Math.abs(dx) * 1.5) lb.close();
+    }, { passive: true });
     document.addEventListener('keydown', (e) => {
       if (!lb.open) return;
       if (e.key === 'ArrowLeft') step(-1);
@@ -105,7 +112,7 @@ let i = 0;
         blocks.forEach((bl) => {
           const n = bl.querySelectorAll('.shot:not([hidden])').length;
           bl.hidden = n === 0;
-          bl.querySelector('.count')!.textContent = `${n} photos`;
+          bl.querySelector('.count')!.textContent = `${n} ${n === 1 ? 'photo' : 'photos'}`;
         });
       })
     );
