@@ -32,7 +32,7 @@ const me = (s: string) => s.replace('Chyon, M. S. A.', '<strong class="me">Chyon
       <div class="meta">{p.where}</div>
       <h2 class="project-title">{p.page ? <a href={`/research/${p.page}/`}>{p.title}</a> : p.title}</h2>
       <div class="project-brief">{p.brief.map((t) => <p>{t}</p>)}</div>
-      <Explainer figure={p.figure} caption={p.caption} />
+      <Explainer figure={p.figure} image={p.image} caption={p.caption} />
       {p.outs.length > 0 && (
         <div class="outputs">
           <h3 class="label">Outputs</h3>

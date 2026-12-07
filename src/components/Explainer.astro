@@ -1,23 +1,38 @@
 ---
-// One animated explainer figure per research project (see src/data/projects.ts).
-import Lubha from './explainers/Lubha.astro';
-import Chain from './explainers/Chain.astro';
-import Mapping from './explainers/Mapping.astro';
-import BedLowering from './explainers/BedLowering.astro';
+// One figure per research project (see src/data/projects.ts): either a chart built from the
+// project's real results (src/components/explainers/, data in src/data/figures/) or a static image.
+import Someshwari from './explainers/Someshwari.astro';
+import Footprint from './explainers/Footprint.astro';
+import BarAnomaly from './explainers/BarAnomaly.astro';
 import Flood from './explainers/Flood.astro';
 import Breakwater from './explainers/Breakwater.astro';
-interface Props { figure: string; caption?: string }
-const { figure, caption } = Astro.props;
-const figs = { lubha: Lubha, chain: Chain, mapping: Mapping, bedlowering: BedLowering, flood: Flood, breakwater: Breakwater } as const;
-const Fig = figs[figure as keyof typeof figs];
+interface Props { figure?: string; image?: { src: string; alt: string; width: number; height: number }; caption?: string }
+const { figure, image, caption } = Astro.props;
+const figs = { someshwari: Someshwari, footprint: Footprint, baranomaly: BarAnomaly, flood: Flood, breakwater: Breakwater } as const;
+const Fig = figure ? figs[figure as keyof typeof figs] : undefined;
 ---
-<figure class="explainer">
-  <Fig />
+<figure class:list={['explainer', image && 'is-image']}>
+  {image ? (
+    <a href={image.src} class="explainer-img-link" aria-label="Open the full-size image">
+      <picture>
+        <source srcset={image.src.replace(/\.(jpe?g|png)$/, '.webp')} type="image/webp" />
+        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+      </picture>
+    </a>
+  ) : Fig && <Fig />}
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 <script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // SMIL animations ignore the CSS reduced-motion query, so pause them at a representative frame.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<SVGSVGElement>('.explainer svg').forEach((s) => { s.pauseAnimations(); s.setCurrentTime(5.2); });
+  if (reduce) {
+    document.querySelectorAll<SVGSVGElement>('.explainer svg').forEach((s) => { s.pauseAnimations?.(); s.setCurrentTime?.(5.2); });
+  } else if ('IntersectionObserver' in window) {
+    // Data charts draw in once, when they first come into view. Without JS they show the final state.
+    const charts = document.querySelectorAll<HTMLElement>('.explainer:has(svg.chart)');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    charts.forEach((c) => { c.classList.add('anim'); io.observe(c); });
   }
 </script>

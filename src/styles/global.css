@@ -7,6 +7,7 @@
   --accent: #7cc4b8;
   --water: #6f9fc6;
   --sand: #cda86a;
+  --warm: #e0705f;
   --serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --side: 320px;
@@ -23,6 +24,7 @@
   --accent: #2f7d72;
   --water: #3f78a8;
   --sand: #a97f3a;
+  --warm: #b8432f;
   color-scheme: light;
 }
 
@@ -326,6 +328,32 @@ img { max-width: 100%; display: block; }
 .project-brief p { font-size: 18px; line-height: 1.65; margin: 0 0 12px; }
 .explainer { margin: 22px 0 6px; }
 .explainer svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 2.5%, transparent); }
+.explainer.is-image img { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); }
+.explainer-img-link { display: block; max-width: 640px; }
+/* Data charts (src/components/explainers/*): text sizes are in SVG units, so they scale with the figure. */
+.ct { font-family: var(--mono); font-size: 18px; fill: var(--muted); }
+.ct.sm, .ct .sm { font-size: 16px; }
+.ct.mid { text-anchor: middle; }
+.ct.end { text-anchor: end; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.fig-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.fig-legend li { display: flex; align-items: center; gap: 7px; }
+.fig-legend .sw { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.fig-legend .sw.dash { height: 0; border-top: 2px dashed var(--fg); border-radius: 0; width: 16px; }
+/* Draw-in, played once by Explainer.astro. Full animation shorthand with the name (the minifier drops nameless ones). */
+.explainer.anim .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.explainer.anim.in .draw { animation: chart-draw 3.2s cubic-bezier(.4, 0, .2, 1) 0.2s 1 forwards; }
+.explainer.anim .late { opacity: 0; }
+.explainer.anim.in .late { animation: chart-fade 0.6s ease 3.2s 1 forwards; }
+.explainer.anim .reveal { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; }
+.explainer.anim.in .reveal { animation: chart-reveal 3.4s cubic-bezier(.4, 0, .2, 1) 0.2s 1 forwards; }
+.explainer.anim .bar { transform: scaleY(0); transform-box: fill-box; transform-origin: center top; }
+.explainer.anim .bar.pos { transform-origin: center bottom; }
+.explainer.anim.in .bar { animation: chart-grow 0.45s ease-out calc(0.2s + var(--i) * 0.075s) 1 forwards; }
+@keyframes chart-draw { to { stroke-dashoffset: 0; } }
+@keyframes chart-fade { to { opacity: 1; } }
+@keyframes chart-reveal { to { transform: scaleX(1); } }
+@keyframes chart-grow { to { transform: scaleY(1); } }
 .explainer figcaption { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
 .xt { font-family: var(--mono); font-size: 15px; fill: var(--muted); }
 .xt.fg { fill: var(--fg); }

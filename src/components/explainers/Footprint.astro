@@ -1,0 +1,42 @@
+---
+// Northern fringe of Bangladesh: summed extraction footprint at 79 extraction-type sites, 1988 to 2025,
+// stacked by class, with the upper bound (dashed). Dissertation Chapter 4, Figure 4.5a. Reveals left to right once.
+import data from '../../data/figures/northern-fringe-footprint.json';
+const W = 560, H = 300, L = 58, R = 540, T = 40, B = 258;
+const yrs = data.years, X0 = yrs[0], X1 = yrs[yrs.length - 1], YMAX = 3000;
+const x = (yr: number) => L + ((yr - X0) / (X1 - X0)) * (R - L);
+const y = (v: number) => B - (v / YMAX) * (B - T);
+let base = yrs.map(() => 0);
+const layers = data.classes.map((c) => {
+  const top = base.map((b, i) => b + c.values[i]);
+  const d = 'M' + yrs.map((yr, i) => `${x(yr).toFixed(1)},${y(top[i]).toFixed(1)}`).join(' L') + ' L' +
+    yrs.map((yr, i) => `${x(yr).toFixed(1)},${y(base[i]).toFixed(1)}`).reverse().join(' L') + ' Z';
+  base = top;
+  return { ...c, d };
+});
+const upper = 'M' + yrs.map((yr, i) => `${x(yr).toFixed(1)},${y(data.upper[i]).toFixed(1)}`).join(' L');
+const events = [[2010, '2010 Act'], [2014, '2014 ban'], [2020, '2020 ban']] as const;
+const ticksY = [0, 1000, 2000, 3000];
+const ticksX = [1990, 2000, 2010, 2020];
+---
+<svg class="fp chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Stacked area chart, 1988 to 2025: the extraction footprint at 79 sites along the northern border grew from under 200 ha to about 870 ha, and the upper bound to about 2,550 ha, rising through the 2010 Act and the 2014 and 2020 bans">
+  <defs><clipPath id="fp-reveal"><rect x={L} y="0" width={R - L + 4} height={H} class="reveal" /></clipPath></defs>
+  {ticksY.map((v) => <g><line x1={L} x2={R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 6} class="ct sm end">{v.toLocaleString('en-US')}</text></g>)}
+  {ticksX.map((v) => <text x={x(v)} y={B + 26} class="ct sm mid">{v}</text>)}
+  <text x={L - 8} y={T - 22} class="ct sm end">ha</text>
+  {events.map(([yr, lab]) => <g><line x1={x(yr)} x2={x(yr)} y1={T} y2={B} class="ev" /><text transform={`translate(${x(yr) - 6},${T}) rotate(-90)`} class="ct sm end ev-t">{lab}</text></g>)}
+  <g clip-path="url(#fp-reveal)">
+    {layers.map((l) => <path d={l.d} fill={l.color} class="lay" />)}
+    <path d={upper} class="up" />
+  </g>
+</svg>
+<ul class="fig-legend">
+  {data.classes.map((c) => <li><span class="sw" style={`background:${c.color}`}></span>{c.name}</li>)}
+  <li><span class="sw dash"></span>Upper bound, adds bar sand lost</li>
+</ul>
+<style>
+  .lay { fill-opacity: 0.9; stroke: var(--bg); stroke-width: 0.6; }
+  .up { fill: none; stroke: var(--fg); stroke-width: 2; stroke-dasharray: 6 5; }
+  .ev { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 3 4; }
+  .ev-t { font-size: 15px; }
+</style>

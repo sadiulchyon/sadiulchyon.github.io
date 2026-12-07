@@ -1,0 +1,55 @@
+---
+// Someshwari River: dry-season mean water level at the upstream (WLu, SW262) and downstream (WLd, SW263)
+// gauges, 1988 to 2025, from BWDB records (WRR manuscript Fig. 6b). Lines draw in once when scrolled into view.
+import data from '../../data/figures/someshwari-dry-stage.json';
+const W = 560, H = 300, L = 40, R = 446, T = 52, B = 258;
+const X0 = 1987.5, X1 = 2025.5, Y0 = 6.8, Y1 = 13;
+const x = (yr: number) => L + ((yr - X0) / (X1 - X0)) * (R - L);
+const y = (v: number) => B - ((v - Y0) / (Y1 - Y0)) * (B - T);
+// Split a series at missing years so gaps stay visible.
+const path = (s: Record<string, number>) => {
+  const yrs = Object.keys(s).map(Number).sort((a, b) => a - b);
+  return yrs.map((yr, i) => `${i && yrs[i - 1] === yr - 1 ? 'L' : 'M'}${x(yr).toFixed(1)},${y(s[yr]).toFixed(1)}`).join(' ');
+};
+const mean = (s: Record<string, number>) => { const v = Object.entries(s).filter(([k]) => +k <= 2011).map(([, v]) => v); return v.reduce((a, b) => a + b, 0) / v.length; };
+const mu = mean(data.u), md = mean(data.d);
+const phases = [
+  { a: X0, b: 2011.5, cls: 'p0', label: 'pre-mining' },
+  { a: 2011.5, b: 2016.5, cls: 'p1', label: 'early' },
+  { a: 2016.5, b: X1, cls: 'p2', label: 'mechanized' },
+];
+const ticksY = [7, 9, 11, 13];
+const ticksX = [1990, 2000, 2010, 2020];
+const dropD = (md - data.d['2025']).toFixed(1);
+---
+<svg class="ss chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Line chart, 1988 to 2025: dry-season water level on the Someshwari River held steady until about 2012, then fell at the downstream gauge from about 10 m to 7.1 m, and at the upstream gauge after 2019 to below 9 m`}>
+  {phases.map((p) => <rect x={x(p.a)} y={T - 8} width={x(p.b) - x(p.a)} height={B - T + 8} class={`band ${p.cls}`} />)}
+  <text x={x(1999.5)} y={T - 16} class="ct sm mid">pre-mining</text>
+  <text x={x(2014)} y={T - 16} class="ct sm mid">early</text>
+  <text x={x(2016.5) + 3} y={T - 16} class="ct sm">mechanized</text>
+  {ticksY.map((v) => <g><line x1={L} x2={R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 6} class="ct sm end">{v}</text></g>)}
+  {ticksX.map((v) => <text x={x(v)} y={B + 26} class="ct sm mid">{v}</text>)}
+  <text x={L - 30} y={T - 36} class="ct sm">m PWD</text>
+  <line x1={x(1988)} x2={x(2011)} y1={y(mu)} y2={y(mu)} class="ref u" />
+  <line x1={x(1988)} x2={x(2011)} y1={y(md)} y2={y(md)} class="ref d" />
+  <path d={path(data.u)} class="ln u draw" pathLength="1" />
+  <path d={path(data.d)} class="ln d draw" pathLength="1" />
+  <g class="late">
+    <text x={R + 8} y={y(data.u['2025']) - 2} class="ct sm u">upstream</text>
+    <text x={R + 8} y={y(data.d['2025']) + 2} class="ct sm d">downstream</text>
+    <text x={R + 8} y={y(data.d['2025']) + 24} class="ct sm">−{dropD} m</text>
+  </g>
+</svg>
+<style>
+  .band.p0 { fill: var(--water); fill-opacity: 0.06; }
+  .band.p1 { fill: var(--sand); fill-opacity: 0.10; }
+  .band.p2 { fill: var(--warm); fill-opacity: 0.10; }
+  .ln { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .ln.u { stroke: var(--water); }
+  .ln.d { stroke: var(--warm); }
+  .ref { stroke-width: 1.5; stroke-dasharray: 3 5; opacity: 0.8; }
+  .ref.u { stroke: var(--water); }
+  .ref.d { stroke: var(--warm); }
+  .ct.u { fill: var(--water); }
+  .ct.d { fill: var(--warm); }
+</style>

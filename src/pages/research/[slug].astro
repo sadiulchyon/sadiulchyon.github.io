@@ -17,6 +17,6 @@ const project = projects.find((p) => p.page === entry.id);
   <div class="meta" style="margin-bottom:12px">{entry.data.year} · {entry.data.category}</div>
   <h1 class="page-title">{entry.data.title}</h1>
   <p class="lede">{entry.data.description}</p>
-  {project ? <Explainer figure={project.figure} caption={project.caption} /> : entry.data.image && <img class="hero-img" src={entry.data.image} alt="" loading="lazy" />}
+  {project ? <Explainer figure={project.figure} image={project.image} caption={project.caption} /> : entry.data.image && <img class="hero-img" src={entry.data.image} alt="" loading="lazy" />}
   <div class="prose"><Content /></div>
 </Base>
