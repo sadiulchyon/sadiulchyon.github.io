@@ -1,0 +1,38 @@
+---
+// Text side of a Research project: number, title, one-line summary, headline number, outputs,
+// and the longer write-up behind a toggle.
+interface Out { kind: string; title: string; venue: string; year: number; url?: string }
+interface Props {
+  n: number;
+  p: { title: string; where: string; summary: string; stat: { value: string; label: string }; methods: string[]; page?: string; brief: string[]; outs: Out[] };
+}
+const { n, p } = Astro.props;
+const href = p.page ? `/research/${p.page}/` : undefined;
+---
+<div class="rp-text">
+  <div class="rp-num"><span>{String(n).padStart(2, '0')}</span>{p.methods.join(' · ')}</div>
+  <h2 class="rp-title">{href ? <a href={href}>{p.title}</a> : p.title}</h2>
+  <p class="rp-summary">{p.summary}</p>
+  <p class="rp-stat"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>
+  {p.outs.length > 0 && (
+    <ul class="rp-outs">
+      {p.outs.map((o) => (
+        <li>
+          <span class="out-kind">{o.kind}</span>
+          <span class="out-body">
+            {o.url ? <a href={o.url} target="_blank" rel="noopener">{o.title}&nbsp;↗</a> : o.title}
+            <span class="sub">{o.venue}, {o.year}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  )}
+  {p.brief.length > 0 && (
+    <details class="rp-more">
+      <summary>What we did</summary>
+      {p.brief.map((t) => <p>{t}</p>)}
+      <p class="meta">{p.where}</p>
+    </details>
+  )}
+  {href && <a class="more-link" href={href}>Full write-up →</a>}
+</div>

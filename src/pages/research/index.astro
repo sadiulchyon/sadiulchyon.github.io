@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Explainer from '../../components/Explainer.astro';
+import ProjectText from '../../components/ProjectText.astro';
 import { projects, type Output } from '../../data/projects';
 import { publications, type Pub } from '../../data/publications';
 
@@ -19,52 +20,51 @@ const resolve = (o: Output) => {
   }
   return o;
 };
-const cards = projects.map((p) => ({ ...p, outs: p.outputs.map(resolve) }));
+const cards = projects.map((p, i) => ({ ...p, n: i + 1, outs: p.outputs.map(resolve) }));
+const main = cards.filter((p) => p.tier !== 'earlier');
+const earlier = cards.filter((p) => p.tier === 'earlier');
 const others = publications.filter((p) => !used.has(p)).sort((a, b) => b.year - a.year);
 const me = (s: string) => s.replace('Chyon, M. S. A.', '<strong class="me">Chyon, M. S. A.</strong>');
 ---
-<Base title="Research" description="Research projects on sand and gravel mining, river change, and flood risk, with their papers and presentations.">
-  <h1 class="page-title">Research</h1>
-  <p class="lede">Rivers, sediment, and the people who depend on both. My PhD followed sand and gravel mining in northeast Bangladesh from regional maps down to single rivers and the communities along them.</p>
+<Base title="Research" description="Research projects on sand and gravel mining, river change, and flood risk, with their papers and presentations." wide>
+  <header class="wide-head">
+    <h1 class="page-title">Research</h1>
+    <p class="lede">Rivers, sediment, and the people who depend on both. My PhD followed sand and gravel mining in northeast Bangladesh, from regional maps down to single rivers.</p>
+  </header>
 
-  {cards.map((p) => (
-    <article class="project" id={p.id}>
-      <div class="meta">{p.where}</div>
-      <h2 class="project-title">{p.page ? <a href={`/research/${p.page}/`}>{p.title}</a> : p.title}</h2>
-      <div class="project-brief">{p.brief.map((t) => <p>{t}</p>)}</div>
-      <Explainer figure={p.figure} image={p.image} caption={p.caption} />
-      {p.outs.length > 0 && (
-        <div class="outputs">
-          <h3 class="label">Outputs</h3>
-          <ul>
-            {p.outs.map((o) => (
-              <li>
-                <span class="out-kind">{o.kind}</span>
-                <span class="out-body">
-                  {o.url ? <a href={o.url} target="_blank" rel="noopener">{o.title}</a> : o.title}
-                  <span class="sub">{o.venue}, {o.year}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {p.page && <a class="more-link" href={`/research/${p.page}/`}>More on this project →</a>}
+  <nav class="tabs r-index" aria-label="Projects">
+    {cards.map((p) => <a href={`#${p.id}`}><span>{String(p.n).padStart(2, '0')}</span>{p.short}</a>)}
+    <a href="#papers">Other papers</a>
+  </nav>
+
+  {main.map((p) => (
+    <article class="rp" id={p.id}>
+      <div class="rp-fig"><Explainer figure={p.figure} image={p.image} caption={p.caption} /></div>
+      <ProjectText n={p.n} p={p} />
     </article>
   ))}
 
-  <section class="section" id="papers">
+  <section class="r-earlier">
+    <h2 class="year-head">Earlier work</h2>
+    <div class="r-cards">
+      {earlier.map((p) => (
+        <article class="rc" id={p.id}>
+          <Explainer figure={p.figure} image={p.image} caption={p.caption} />
+          <ProjectText n={p.n} p={p} />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="r-papers" id="papers">
     <h2 class="year-head">Other publications</h2>
-    <ol class="rows">
+    <ol class="pubgrid">
       {others.map((p) => (
-        <li class="row">
-          <span class="when">{p.year}</span>
-          <span class="title" style="font-size:17px">
-            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
-            <span class="sub" set:html={me(p.authors)} />
-            <span class="sub" style="margin-top:0"><em>{p.venue}</em></span>
-          </span>
-          <span class="aside">{p.status ?? ''}</span>
+        <li>
+          <span class="meta">{p.year}{p.status ? ` · ${p.status}` : ''}</span>
+          <span class="pub-title">{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}&nbsp;↗</a> : p.title}</span>
+          <span class="sub" set:html={me(p.authors)} />
+          <span class="sub"><em>{p.venue}</em></span>
         </li>
       ))}
     </ol>

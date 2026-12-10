@@ -1,5 +1,5 @@
-// Research projects shown on the Research page, in order. Each has a short write-up,
-// one figure and its outputs. A figure is either a chart drawn from the project's real results
+// Research projects shown on the Research page, in order. Each has a one-line summary, a headline number,
+// one figure, its outputs, and a longer `brief` that sits behind the "What we did" toggle. A figure is either a chart drawn from the project's real results
 // (`figure`: src/components/explainers/, data in src/data/figures/) or a static `image` in public/images/research/.
 // `pub` picks a paper from publications.ts by the start of its title, so each paper is listed once.
 
@@ -10,7 +10,12 @@ export type Output =
 export type Project = {
   id: string;
   title: string;
+  short: string; // label in the jump index
+  tier?: 'earlier'; // earlier work is shown as smaller cards
   where: string;
+  summary: string; // one sentence shown on the card
+  stat: { value: string; label: string }; // headline number, taken from the project's own results
+  methods: string[];
   page?: string; // slug of a longer write-up in src/content/research
   figure?: 'someshwari' | 'footprint' | 'baranomaly' | 'flood' | 'breakwater';
   image?: { src: string; alt: string; width: number; height: number };
@@ -22,6 +27,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'lubha',
+    short: 'Lubhachorra',
+    summary: 'Mining moved from the active channel into the floodplain. After it stopped, the channel recovered fastest while the floodplain and residents lagged.',
+    stat: { value: '4 phases', label: 'of mining and recovery, 1972 to 2024' },
+    methods: ['Satellite imagery', 'Resident interviews'],
     title: 'Gravel mining and river recovery',
     where: 'PhD research, University of Illinois · with Jim Best and Shah Md Atiqul Haq',
     page: 'gravel-mining-recovery',
@@ -43,6 +52,10 @@ export const projects: Project[] = [
   },
   {
     id: 'someshwari',
+    short: 'Someshwari',
+    summary: 'Sand-bar and water records from 1988 to 2025 tie the river’s response to phases of sand mining.',
+    stat: { value: '≈3 m', label: 'fall in dry-season water level after mining began' },
+    methods: ['Google Earth Engine', 'Gauge records', 'Drone survey'],
     title: 'The Someshwari River impact chain',
     where: 'PhD research, University of Illinois · with Jim Best',
     page: 'someshwari-impact-chain',
@@ -59,6 +72,10 @@ export const projects: Project[] = [
   },
   {
     id: 'mapping',
+    short: 'Mapping',
+    summary: 'Machine-learning maps of mining across whole watersheds, with a deep-learning model that tracks sand-transport vessels.',
+    stat: { value: '79 sites', label: 'mapped along the northern border, 1988 to 2025' },
+    methods: ['Landsat', 'Sentinel-2', 'Deep learning'],
     title: 'Mapping mining from space',
     where: 'PhD research, University of Illinois · with Jim Best',
     page: 'extraction-monitoring',
@@ -74,17 +91,24 @@ export const projects: Project[] = [
   },
   {
     id: 'bed-lowering',
+    short: 'Bed lowering',
+    summary: 'A dissertation chapter on bed lowering in three mined rivers of northeast Bangladesh.',
+    stat: { value: '3 rivers', label: 'Jadukata, Piyain, and Sari-Gowain, 1988 to 2026' },
+    methods: ['Landsat'],
     title: 'River-bed lowering in three rivers',
     where: 'PhD research, University of Illinois',
     figure: 'baranomaly',
     caption: 'Exposed bar area minus the area expected at the same river stage, from Landsat, 1988 to 2026 (km²). Bars below zero mean bar replaced by deeper water as the bed lowers. Dissertation Chapter 7.',
-    brief: [
-      'A dissertation chapter on river-bed lowering in the Jadukata, Piyain, and Sari-Gowain, three rivers of northeast Bangladesh where sand and gravel are mined.',
-    ],
+    brief: [],
     outputs: [],
   },
   {
     id: 'flood-risk',
+    short: 'Flood risk',
+    tier: 'earlier',
+    summary: 'A 2D hydrodynamic model paired with projections of exposure and vulnerability for the Arial Khan floodplain.',
+    stat: { value: '62% → 85–91%', label: 'low-risk area, baseline to the 2080s' },
+    methods: ['2D hydrodynamic model', 'PCA'],
     title: 'Flood risk under a changing climate',
     where: 'Institute of Water and Flood Management, BUET · with Subir Biswas, M. Shahjahan Mondal, Binata Roy, and Afeefa Rahman',
     page: 'flood-risk',
@@ -98,6 +122,11 @@ export const projects: Project[] = [
   },
   {
     id: 'breakwater',
+    short: 'Breakwaters',
+    tier: 'earlier',
+    summary: 'Flume tests of slotted breakwaters at three porosities against a solid one.',
+    stat: { value: '21.3 m', label: 'wave flume, three porosities tested' },
+    methods: ['Wave flume', 'Field modeling'],
     title: 'Submerged breakwaters and river structures',
     where: 'Undergraduate research, BUET · with Ataur Rahman',
     page: 'breakwater-hydrodynamics',
