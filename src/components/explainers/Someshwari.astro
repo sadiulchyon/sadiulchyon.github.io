@@ -2,14 +2,19 @@
 // Someshwari River: dry-season mean water level at the upstream (WLu, SW262) and downstream (WLd, SW263)
 // gauges, 1988 to 2025, from BWDB records (WRR manuscript Fig. 6b). Lines draw in once when scrolled into view.
 import data from '../../data/figures/someshwari-dry-stage.json';
-const W = 560, H = 300, L = 40, R = 446, T = 52, B = 258;
 const X0 = 1987.5, X1 = 2025.5, Y0 = 6.8, Y1 = 13;
-const x = (yr: number) => L + ((yr - X0) / (X1 - X0)) * (R - L);
-const y = (v: number) => B - ((v - Y0) / (Y1 - Y0)) * (B - T);
-// Split a series at missing years so gaps stay visible.
-const path = (s: Record<string, number>) => {
-  const yrs = Object.keys(s).map(Number).sort((a, b) => a - b);
-  return yrs.map((yr, i) => `${i && yrs[i - 1] === yr - 1 ? 'L' : 'M'}${x(yr).toFixed(1)},${y(s[yr]).toFixed(1)}`).join(' ');
+// Two layouts of the same chart: `wide` labels the lines and phases in the plot; `compact` (phones) is
+// narrower so its text renders larger, and moves those labels to the legend below.
+const geo = (compact: boolean) => {
+  const g = compact ? { W: 400, H: 290, L: 44, R: 386, T: 40, B: 248 } : { W: 560, H: 300, L: 40, R: 446, T: 52, B: 258 };
+  const x = (yr: number) => g.L + ((yr - X0) / (X1 - X0)) * (g.R - g.L);
+  const y = (v: number) => g.B - ((v - Y0) / (Y1 - Y0)) * (g.B - g.T);
+  // Split a series at missing years so gaps stay visible.
+  const path = (s: Record<string, number>) => {
+    const yrs = Object.keys(s).map(Number).sort((a, b) => a - b);
+    return yrs.map((yr, i) => `${i && yrs[i - 1] === yr - 1 ? 'L' : 'M'}${x(yr).toFixed(1)},${y(s[yr]).toFixed(1)}`).join(' ');
+  };
+  return { ...g, compact, x, y, path };
 };
 const mean = (s: Record<string, number>) => { const v = Object.entries(s).filter(([k]) => +k <= 2011).map(([, v]) => v); return v.reduce((a, b) => a + b, 0) / v.length; };
 const mu = mean(data.u), md = mean(data.d);
@@ -22,24 +27,39 @@ const ticksY = [7, 9, 11, 13];
 const ticksX = [1990, 2000, 2010, 2020];
 const dropD = (md - data.d['2025']).toFixed(1);
 ---
-<svg class="ss chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Line chart, 1988 to 2025: dry-season water level on the Someshwari River held steady until about 2012, then fell at the downstream gauge from about 10 m to 7.1 m, and at the upstream gauge after 2019 to below 9 m`}>
+{[geo(false), geo(true)].map(({ W, H, L, R, T, B, compact, x, y, path }) => (
+<svg class:list={['ss chart', compact ? 'compact' : 'wide']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Line chart, 1988 to 2025: dry-season water level on the Someshwari River held steady until about 2012, then fell at the downstream gauge from about 10 m to 7.1 m, and at the upstream gauge after 2019 to below 9 m`}>
   {phases.map((p) => <rect x={x(p.a)} y={T - 8} width={x(p.b) - x(p.a)} height={B - T + 8} class={`band ${p.cls}`} />)}
-  <text x={x(1999.5)} y={T - 16} class="ct sm mid">pre-mining</text>
-  <text x={x(2014)} y={T - 16} class="ct sm mid">early</text>
-  <text x={x(2016.5) + 3} y={T - 16} class="ct sm">mechanized</text>
+  {!compact && <>
+    <text x={x(1999.5)} y={T - 16} class="ct sm mid">pre-mining</text>
+    <text x={x(2014)} y={T - 16} class="ct sm mid">early</text>
+    <text x={x(2016.5) + 3} y={T - 16} class="ct sm">mechanized</text>
+  </>}
   {ticksY.map((v) => <g><line x1={L} x2={R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 6} class="ct sm end">{v}</text></g>)}
   {ticksX.map((v) => <text x={x(v)} y={B + 26} class="ct sm mid">{v}</text>)}
-  <text x={L - 30} y={T - 36} class="ct sm">m PWD</text>
+  <text x={L - 30} y={compact ? 18 : T - 36} class="ct sm">m PWD</text>
   <line x1={x(1988)} x2={x(2011)} y1={y(mu)} y2={y(mu)} class="ref u" />
   <line x1={x(1988)} x2={x(2011)} y1={y(md)} y2={y(md)} class="ref d" />
   <path d={path(data.u)} class="ln u draw" pathLength="1" />
   <path d={path(data.d)} class="ln d draw" pathLength="1" />
-  <g class="late">
-    <text x={R + 8} y={y(data.u['2025']) - 2} class="ct sm u">upstream</text>
-    <text x={R + 8} y={y(data.d['2025']) + 2} class="ct sm d">downstream</text>
-    <text x={R + 8} y={y(data.d['2025']) + 24} class="ct sm">−{dropD} m</text>
-  </g>
+  {compact ? (
+    <text x={x(2017)} y={y(7.15)} class="ct sm end d late">−{dropD} m</text>
+  ) : (
+    <g class="late">
+      <text x={R + 8} y={y(data.u['2025']) - 2} class="ct sm u">upstream</text>
+      <text x={R + 8} y={y(data.d['2025']) + 2} class="ct sm d">downstream</text>
+      <text x={R + 8} y={y(data.d['2025']) + 24} class="ct sm">−{dropD} m</text>
+    </g>
+  )}
 </svg>
+))}
+<ul class="fig-legend compact">
+  <li><span class="sw line" style="background:var(--water)"></span>upstream</li>
+  <li><span class="sw line" style="background:var(--warm)"></span>downstream</li>
+  <li><span class="sw" style="background:color-mix(in srgb, var(--water) 55%, transparent)"></span>pre-mining</li>
+  <li><span class="sw" style="background:color-mix(in srgb, var(--sand) 70%, transparent)"></span>early</li>
+  <li><span class="sw" style="background:color-mix(in srgb, var(--warm) 60%, transparent)"></span>mechanized</li>
+</ul>
 <style>
   .band.p0 { fill: var(--water); fill-opacity: 0.06; }
   .band.p1 { fill: var(--sand); fill-opacity: 0.10; }

@@ -3,34 +3,45 @@
 // gauge's baseline relation (season-year medians, km²). Dissertation Chapter 7, Figure 7.3 c, f, i.
 // Bars grow year by year once when scrolled into view.
 import data from '../../data/figures/bar-area-anomaly.json';
-const W = 560, L = 16, R = 446, T = 18, ROW = 92, GAP = 14;
-const X0 = 1987.5, X1 = 2026.5;
-const x = (yr: number) => L + ((yr - X0) / (X1 - X0)) * (R - L);
-const bw = ((R - L) / (X1 - X0)) * 0.72;
+const X0 = 1987.5, X1 = 2026.5, T = 18, GAP = 14;
 const period = (yr: number) => (yr <= 1999 ? 'q0' : yr <= 2011 ? 'q1' : yr <= 2016 ? 'q2' : 'q3');
-const rows = data.rivers.map((r, i) => {
-  const vals = Object.entries(r.anom).map(([k, v]) => [+k, v] as [number, number]);
-  const lo = Math.min(...vals.map((v) => v[1])), hi = Math.max(0, ...vals.map((v) => v[1]));
-  const top = T + i * (ROW + GAP) + 24, h = ROW - 24;
-  const zero = top + (hi / (hi - lo)) * h;
-  const k = h / (hi - lo);
-  const last = vals.slice(-3).reduce((a, b) => a + b[1], 0) / 3;
-  return { ...r, top, h, zero, bars: vals.map(([yr, v]) => ({ yr, v, x: x(yr) - bw / 2, y: v < 0 ? zero : zero - v * k, hgt: Math.max(Math.abs(v) * k, 0.8), cls: period(yr) })), lo, last };
-});
-const H = T + rows.length * (ROW + GAP) + 22;
+// Two layouts of the same chart: `wide` puts each river's value at the right of its bars; `compact` (phones)
+// is narrower so its text renders larger, and puts the value on the title line.
+const geo = (compact: boolean) => {
+  const g = compact ? { W: 400, L: 18, R: 382, TH: 46, ROW: 118 } : { W: 560, L: 16, R: 446, TH: 24, ROW: 92 };
+  const x = (yr: number) => g.L + ((yr - X0) / (X1 - X0)) * (g.R - g.L);
+  const bw = ((g.R - g.L) / (X1 - X0)) * 0.72;
+  const rows = data.rivers.map((r, i) => {
+    const vals = Object.entries(r.anom).map(([k, v]) => [+k, v] as [number, number]);
+    const lo = Math.min(...vals.map((v) => v[1])), hi = Math.max(0, ...vals.map((v) => v[1]));
+    const top = T + i * (g.ROW + GAP) + g.TH, h = g.ROW - g.TH;
+    const zero = top + (hi / (hi - lo)) * h;
+    const k = h / (hi - lo);
+    return { ...r, top, h, zero, bars: vals.map(([yr, v]) => ({ yr, v, x: x(yr) - bw / 2, y: v < 0 ? zero : zero - v * k, hgt: Math.max(Math.abs(v) * k, 0.8), cls: period(yr) })), lo };
+  });
+  return { ...g, compact, x, bw, rows, H: T + rows.length * (g.ROW + GAP) + 22 };
+};
 const ticksX = [1990, 2000, 2010, 2020];
 ---
-<svg class="ba chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Bar charts, 1988 to 2026, for the Jadukata, Piyain and Sari-Gowain rivers: exposed bar area falls below what the river stage predicts, reaching about minus 5.8, minus 3.1 and minus 0.4 square kilometers, as bar is replaced by deeper water">
+{[geo(false), geo(true)].map(({ W, H, L, R, compact, x, bw, rows }) => (
+<svg class:list={['ba chart', compact ? 'compact' : 'wide']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Bar charts, 1988 to 2026, for the Jadukata, Piyain and Sari-Gowain rivers: exposed bar area falls below what the river stage predicts, reaching about minus 5.8, minus 3.1 and minus 0.4 square kilometers, as bar is replaced by deeper water">
   {rows.map((r) => (
     <g>
-      <text x={L} y={r.top - 8} class="ct fgc">{r.name} <tspan class="sm mu">{r.where}</tspan></text>
+      {compact ? <>
+        <text x={L} y={r.top - 30} class="ct fgc">{r.name}</text>
+        <text x={L} y={r.top - 10} class="ct sm mu">{r.where}</text>
+        <text x={R} y={r.top - 30} class="ct end late">{r.lo.toFixed(1).replace('-', '−')} <tspan class="sm mu">km²</tspan></text>
+      </> : <>
+        <text x={L} y={r.top - 8} class="ct fgc">{r.name} <tspan class="sm mu">{r.where}</tspan></text>
+        <text x={R + 8} y={r.zero + r.h * 0.9} class="ct late">{r.lo.toFixed(1).replace('-', '−')} <tspan class="sm mu">km²</tspan></text>
+      </>}
       <line x1={L} x2={R} y1={r.zero} y2={r.zero} class="zero" />
       {r.bars.map((b) => <rect x={b.x.toFixed(1)} y={b.y.toFixed(1)} width={bw.toFixed(1)} height={b.hgt.toFixed(1)} class={`bar ${b.cls} ${b.v < 0 ? 'neg' : 'pos'}`} style={`--i:${b.yr - 1988}`} />)}
-      <text x={R + 8} y={r.zero + r.h * 0.9} class="ct late">{r.lo.toFixed(1).replace('-', '−')} <tspan class="sm mu">km²</tspan></text>
     </g>
   ))}
   {ticksX.map((v) => <text x={x(v)} y={H - 4} class="ct sm mid">{v}</text>)}
 </svg>
+))}
 <ul class="fig-legend">
   <li><span class="sw" style="background:#1f6fb5"></span>1988–1999</li>
   <li><span class="sw" style="background:#5cb3e0"></span>2000–2011</li>

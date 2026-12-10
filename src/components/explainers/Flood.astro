@@ -8,9 +8,9 @@ const houses = [[150, 134], [205, 137], [262, 126], [312, 115]];
 const kt = '0;0.15;0.55;0.85;1';
 const dur = '9s';
 const bars = [
-  { label: 'flood hazard', y: 82, from: 70, to: 130, cls: 'hz' },
-  { label: 'vulnerability', y: 138, from: 120, to: 70, cls: 'vu' },
-  { label: 'low-risk area', y: 194, from: 109, to: 155, cls: 'lr' },
+  { label: 'flood hazard', y: 82, from: 79, to: 146, cls: 'hz' },
+  { label: 'vulnerability', y: 138, from: 135, to: 79, cls: 'vu' },
+  { label: 'low-risk area', y: 194, from: 125, to: 178, cls: 'lr' },
 ];
 ---
 <svg class="fl" viewBox="0 0 560 240" role="img" aria-label="Animated diagram: from the baseline to the 2080s, flood water rises, vulnerability falls, and the low-risk area grows from 62% to 85 to 91%">
@@ -35,9 +35,9 @@ const bars = [
   </g>
   {bars.map((b) => (
     <g>
-      <text class="xt" x="372" y={b.y - 10}>{b.label}</text>
-      <rect x="372" y={b.y} width="176" height="12" class="track" />
-      <rect x="372" y={b.y} width={b.from} height="12" class={`fill ${b.cls}`}>
+      <text class="xt" x="346" y={b.y - 10}>{b.label}</text>
+      <rect x="346" y={b.y} width="202" height="12" class="track" />
+      <rect x="346" y={b.y} width={b.from} height="12" class={`fill ${b.cls}`}>
         <animate attributeName="width" dur={dur} repeatCount="indefinite" values={`${b.from};${b.from};${b.to};${b.to};${b.from}`} keyTimes={kt} />
       </rect>
     </g>
