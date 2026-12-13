@@ -1,0 +1,6 @@
+{
+  "source": "Area of mining pits mapped on dry-season images at Lubhachorra, Lubha River (m2). chapter-9_synthesis/data/fig9_3_lubha_pit_area.csv, thesis Figure 9.3a; data from Chyon et al. (2026).",
+  "years": [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+  "channel": [56066.5, 67172.8, 88320.3, 91125.5, 93889.2, 96439.7, 99074.8, 102378.2, 104821.8, 142789.4, 82205.6, 57267.2, 7895.4],
+  "floodplain": [2001.1, 3568.9, 4966.4, 14096.5, 46214.1, 82566.7, 87624.0, 99013.7, 111847.5, 156203.1, 150759.0, 145807.0, 120842.0]
+}

@@ -1,0 +1,40 @@
+---
+// How far the low-water level fell at the same river flow, by river. Dissertation Table 7.3 (Test 1) and
+// Figure 9.2; Someshwari from Chapter 6. Bars grow from the left once when scrolled into view.
+import data from '../../data/figures/stage-fall.json';
+const MAX = 4.2, FT = 3.28084;
+// Two layouts of the same chart: `compact` (phones) is narrower so its text renders larger.
+const geo = (compact: boolean) => {
+  const g = compact ? { W: 400, L: 14, R: 386, ROW: 58, T: 14 } : { W: 560, L: 16, R: 544, ROW: 50, T: 12 };
+  const w = (v: number) => (v / MAX) * (g.R - g.L);
+  return { ...g, compact, w, H: g.T + data.rows.length * g.ROW + 4 };
+};
+const lab = (v: number) => `${(v * FT).toFixed(1)} ft`;
+---
+{[geo(false), geo(true)].map(({ W, H, L, R, ROW, T, compact, w }) => (
+<svg class:list={['sf chart', compact ? 'compact' : 'wide']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Bar chart of how far the low-water level fell at the same river flow: Jadukata 12.8 feet, Piyain side channel 12.1 feet, Someshwari 7.2 feet, Sari-Gowain 5.2 feet, Piyain main channel 4.6 feet. On the Lubha River, where mining stopped in 2021, there was no lasting fall.">
+  {data.rows.map((r, i) => {
+    const y0 = T + i * ROW;
+    return (
+      <g>
+        <text x={L} y={y0 + 18} class="ct fgc">{r.river}</text>
+        {r.fall > 0 ? <>
+          <rect x={L} y={y0 + 26} width={w(r.fall).toFixed(1)} height={compact ? 16 : 14} class="sfbar reveal" />
+          <text x={R} y={y0 + 18} class="ct end late"><tspan class="warm">{lab(r.fall)}</tspan> <tspan class="sm mu">{r.fall.toFixed(1)} m</tspan></text>
+        </> : <>
+          <text x={L} y={y0 + 40} class="ct sm mu">{r.note}</text>
+          <text x={R} y={y0 + 18} class="ct end late okc">no lasting fall</text>
+        </>}
+      </g>
+    );
+  })}
+</svg>
+))}
+<style>
+  .sfbar { fill: var(--warm); }
+  .sfzero { stroke: #3fa66b; stroke-width: 4; }
+  .fgc { fill: var(--fg); }
+  .mu { fill: var(--faint); }
+  .warm { fill: var(--warm); }
+  .okc { fill: #3fa66b; }
+</style>

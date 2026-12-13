@@ -3,12 +3,14 @@
 // project's real results (src/components/explainers/, data in src/data/figures/) or a static image.
 import Someshwari from './explainers/Someshwari.astro';
 import Footprint from './explainers/Footprint.astro';
-import BarAnomaly from './explainers/BarAnomaly.astro';
+import LubhaPits from './explainers/LubhaPits.astro';
+import StageFall from './explainers/StageFall.astro';
+import Complaints from './explainers/Complaints.astro';
 import Flood from './explainers/Flood.astro';
 import Breakwater from './explainers/Breakwater.astro';
 interface Props { figure?: string; image?: { src: string; alt: string; width: number; height: number }; caption?: string }
 const { figure, image, caption } = Astro.props;
-const figs = { someshwari: Someshwari, footprint: Footprint, baranomaly: BarAnomaly, flood: Flood, breakwater: Breakwater } as const;
+const figs = { someshwari: Someshwari, footprint: Footprint, lubhapits: LubhaPits, stagefall: StageFall, complaints: Complaints, flood: Flood, breakwater: Breakwater } as const;
 const Fig = figure ? figs[figure as keyof typeof figs] : undefined;
 ---
 <figure class:list={['explainer', image && 'is-image']}>

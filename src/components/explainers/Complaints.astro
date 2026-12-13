@@ -1,0 +1,26 @@
+---
+// Someshwari River household survey: what happened to the 97 formal complaints that respondents attempted.
+// One dot per complaint. Dissertation Figure 8.6b and Figure 9.1d.
+import data from '../../data/figures/complaints.json';
+const dots = data.groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
+// Two layouts of the same chart: `compact` (phones) has fewer, larger dots per row.
+const geo = (compact: boolean) => {
+  const g = compact ? { W: 400, COLS: 10, S: 37, R: 12, L: 33, T: 26 } : { W: 560, COLS: 17, S: 31, R: 10, L: 32, T: 24 };
+  const rows = Math.ceil(dots.length / g.COLS);
+  return { ...g, compact, H: g.T + rows * g.S + 4 };
+};
+const colors: Record<string, string> = { ok: '#3fa66b', press: 'var(--warm)', none: 'var(--faint)' };
+---
+{[geo(false), geo(true)].map(({ W, H, COLS, S, R, L, T, compact }) => (
+<svg class:list={['cp chart', compact ? 'compact' : 'wide']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Dot chart of 97 formal complaints about sand mining: 5 were addressed, 42 met pressure to stop, and 50 had neither outcome.">
+  {dots.map((k, i) => <circle cx={L + (i % COLS) * S} cy={T + Math.floor(i / COLS) * S} r={R} class={`cd ${k} late`} style={`animation-delay:${(0.15 + i * 0.012).toFixed(2)}s`} />)}
+</svg>
+))}
+<ul class="fig-legend">
+  {data.groups.map((g) => <li><span class="sw" style={`background:${colors[g.key]};border-radius:50%`}></span>{g.n} {g.label}</li>)}
+</ul>
+<style>
+  .cd.ok { fill: #3fa66b; }
+  .cd.press { fill: var(--warm); }
+  .cd.none { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+</style>

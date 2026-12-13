@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Explainer from '../../components/Explainer.astro';
 import ProjectText from '../../components/ProjectText.astro';
-import { projects, type Output } from '../../data/projects';
+import { projects, thesis, tools, type Output } from '../../data/projects';
 import { publications, type Pub } from '../../data/publications';
 
 const findPub = (start: string) => {
@@ -26,20 +26,36 @@ const earlier = cards.filter((p) => p.tier === 'earlier');
 const others = publications.filter((p) => !used.has(p)).sort((a, b) => b.year - a.year);
 const me = (s: string) => s.replace('Chyon, M. S. A.', '<strong class="me">Chyon, M. S. A.</strong>');
 ---
-<Base title="Research" description="Research projects on sand and gravel mining, river change, and flood risk, with their papers and presentations." wide>
+<Base title="Research" description="What sand and gravel mining does to rivers and the people beside them, told in five questions, with papers, figures, and open data." wide>
   <header class="wide-head">
     <h1 class="page-title">Research</h1>
-    <p class="lede">Rivers, sediment, and the people who depend on both. My PhD followed sand and gravel mining in northeast Bangladesh, from regional maps down to single rivers.</p>
+    <p class="lede">I study what happens to rivers, and to the people beside them, when we dig out their sand and gravel.</p>
   </header>
 
-  <nav class="tabs r-index" aria-label="Projects">
-    {cards.map((p) => <a href={`#${p.id}`}><span>{String(p.n).padStart(2, '0')}</span>{p.short}</a>)}
-    <a href="#papers">Other papers</a>
-  </nav>
+  <section class="r-intro">
+    <div class="r-intro-text">
+      {thesis.intro.map((t) => <p>{t}</p>)}
+      <p class="meta">{thesis.title}. {thesis.where}</p>
+    </div>
+    <ol class="r-arc">
+      {main.map((p) => <li><a href={`#${p.id}`}><span>{String(p.n).padStart(2, '0')}</span>{p.question}</a></li>)}
+    </ol>
+  </section>
 
   {main.map((p) => (
     <article class="rp" id={p.id}>
-      <div class="rp-fig"><Explainer figure={p.figure} image={p.image} caption={p.caption} /></div>
+      <div class="rp-fig">
+        {p.photo && (
+          <figure class="rp-photo">
+            <picture>
+              <source srcset={p.photo.src.replace(/\.jpg$/, '.webp')} type="image/webp" />
+              <img src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>{p.photo.caption}</figcaption>
+          </figure>
+        )}
+        <Explainer figure={p.figure} caption={p.caption} />
+      </div>
       <ProjectText n={p.n} p={p} />
     </article>
   ))}
@@ -49,11 +65,18 @@ const me = (s: string) => s.replace('Chyon, M. S. A.', '<strong class="me">Chyon
     <div class="r-cards">
       {earlier.map((p) => (
         <article class="rc" id={p.id}>
-          <Explainer figure={p.figure} image={p.image} caption={p.caption} />
+          <Explainer figure={p.figure} caption={p.caption} />
           <ProjectText n={p.n} p={p} />
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="r-tools" id="tools">
+    <h2 class="year-head">Open tools and data</h2>
+    <ul class="r-toollist">
+      {tools.map((t) => <li><a href={t.url} target="_blank" rel="noopener">{t.title}&nbsp;↗</a><span class="sub">{t.note}</span></li>)}
+    </ul>
   </section>
 
   <section class="r-papers" id="papers">

@@ -1,19 +1,23 @@
 ---
-// Text side of a Research project: number, title, one-line summary, headline number, outputs,
+// Text of a Research project, as separate blocks so the page can interleave them with the photo and
+// figure on phones: the question and title, the place, a short summary, headline numbers, outputs,
 // and the longer write-up behind a toggle.
 interface Out { kind: string; title: string; venue: string; year: number; url?: string }
 interface Props {
   n: number;
-  p: { title: string; where: string; summary: string; stat: { value: string; label: string }; methods: string[]; page?: string; brief: string[]; outs: Out[] };
+  p: { question: string; title: string; place: string; where: string; summary: string; stats: { value: string; label: string }[]; methods: string[]; page?: string; brief: string[]; outs: Out[] };
 }
 const { n, p } = Astro.props;
 const href = p.page ? `/research/${p.page}/` : undefined;
 ---
 <div class="rp-text">
-  <div class="rp-num"><span>{String(n).padStart(2, '0')}</span>{p.methods.join(' · ')}</div>
-  <h2 class="rp-title">{href ? <a href={href}>{p.title}</a> : p.title}</h2>
+  <div class="rp-num"><span>{String(n).padStart(2, '0')}</span>{p.question}</div>
+  <h2 class="rp-title">{p.title}</h2>
+  <p class="rp-place">{p.place}</p>
   <p class="rp-summary">{p.summary}</p>
-  <p class="rp-stat"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>
+  <dl class:list={['rp-stats', `n${p.stats.length}`]}>
+    {p.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+  </dl>
   {p.outs.length > 0 && (
     <ul class="rp-outs">
       {p.outs.map((o) => (
@@ -27,12 +31,11 @@ const href = p.page ? `/research/${p.page}/` : undefined;
       ))}
     </ul>
   )}
-  {p.brief.length > 0 && (
-    <details class="rp-more">
-      <summary>What we did</summary>
-      {p.brief.map((t) => <p>{t}</p>)}
-      <p class="meta">{p.where}</p>
-    </details>
-  )}
-  {href && <a class="more-link" href={href}>Full write-up →</a>}
+  <details class="rp-more">
+    <summary>How we did it</summary>
+    {p.brief.map((t) => <p>{t}</p>)}
+    <p class="meta">{p.methods.join(' · ')}</p>
+    <p class="meta">{p.where}</p>
+    {href && <p><a class="more-link" href={href}>Full write-up →</a></p>}
+  </details>
 </div>
