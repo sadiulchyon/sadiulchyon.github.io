@@ -1,0 +1,11 @@
+{
+  "source": "Fall in river stage at the same low discharge, first decade of record against 2021 to 2026 (m). Thesis Table 7.3 (Test 1) and Figure 9.2; Someshwari from Section 6.4.8.",
+  "rows": [
+    { "river": "Jadukata", "note": "mining continues", "fall": 3.9 },
+    { "river": "Piyain, side channel", "note": "mining continues", "fall": 3.7 },
+    { "river": "Someshwari", "note": "mining continues", "fall": 2.2 },
+    { "river": "Sari-Gowain", "note": "mining continues", "fall": 1.6 },
+    { "river": "Piyain, main channel", "note": "mining continues", "fall": 1.4 },
+    { "river": "Lubha", "note": "mining stopped in 2021", "fall": 0 }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-title: "Gravel mining & river recovery"
+title: "After a ban, the river healed faster than the people"
 description: "Geomorphic and social transformations after gravel mining, Lubhachorra River, Bangladesh."
 category: research
 order: 1

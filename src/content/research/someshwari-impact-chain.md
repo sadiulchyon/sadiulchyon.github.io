@@ -1,5 +1,5 @@
 ---
-title: "The Someshwari River sand-mining impact chain"
+title: "Sand mining lowered the river, the wells, and the floods"
 description: "Tracing sand-bar and water-dynamics change on the Someshwari River, Bangladesh (1988–2025)."
 category: research
 order: 5

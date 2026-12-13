@@ -1,5 +1,5 @@
 ---
-title: "Submerged breakwater hydrodynamics"
+title: "Cheaper, slotted breakwaters trade away some protection"
 description: "Flume studies of porous vs. solid submerged breakwaters and their impact on river hydraulics."
 category: engineering
 order: 4

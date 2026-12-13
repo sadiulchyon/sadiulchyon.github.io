@@ -1,0 +1,54 @@
+---
+// Lubha River at Lubhachorra: area of mining pits in the river channel and on the floodplain, 2012 to 2024,
+// with the ban enforced in February 2021. Dissertation Figure 9.3a (data from Chyon et al., 2026).
+// Lines draw in once when scrolled into view.
+import data from '../../data/figures/lubha-pit-area.json';
+const X0 = 2011.5, X1 = 2024.5, YMAX = 16;
+const ha = (v: number) => v / 10000;
+// Two layouts of the same chart: `compact` (phones) is narrower so its text renders larger.
+const geo = (compact: boolean) => {
+  const g = compact ? { W: 400, H: 300, L: 44, R: 388, T: 40, B: 256 } : { W: 560, H: 300, L: 46, R: 544, T: 40, B: 256 };
+  const x = (yr: number) => g.L + ((yr - X0) / (X1 - X0)) * (g.R - g.L);
+  const y = (v: number) => g.B - (v / YMAX) * (g.B - g.T);
+  const path = (s: number[]) => s.map((v, i) => `${i ? 'L' : 'M'}${x(data.years[i]).toFixed(1)},${y(ha(v)).toFixed(1)}`).join(' ');
+  return { ...g, compact, x, y, path };
+};
+const last = data.years.length - 1;
+const ticksY = [0, 5, 10, 15];
+const ticksX = [2012, 2016, 2020, 2024];
+---
+{[geo(false), geo(true)].map(({ W, H, L, R, T, B, compact, x, y, path }) => (
+<svg class:list={['lp chart', compact ? 'compact' : 'wide']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line chart, 2012 to 2024: the area of mining pits on the Lubha River grew to about 14 hectares in the river channel and 16 hectares on the floodplain by 2021. After the ban of February 2021, pits in the channel shrank to under 1 hectare by 2024, while floodplain pits stayed at about 12 hectares.">
+  <rect x={x(2021)} y={T - 8} width={R - x(2021)} height={B - T + 8} class="ban" />
+  {ticksY.map((v) => <g><line x1={L} x2={R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 6} class="ct sm end">{v}</text></g>)}
+  {ticksX.map((v) => <text x={x(v)} y={B + 26} class="ct sm mid">{v}</text>)}
+  <text x={L - 8} y={T - 20} class="ct sm end">ha</text>
+  <line x1={x(2021)} x2={x(2021)} y1={T - 8} y2={B} class="banline" />
+  <text x={x(2021) - 8} y={T + 6} class="ct sm end">ban, Feb 2021</text>
+  <path d={path(data.floodplain)} class="ln fl draw" pathLength="1" />
+  <path d={path(data.channel)} class="ln ch draw" pathLength="1" />
+  <circle cx={x(2024)} cy={y(ha(data.floodplain[last]))} r="4.5" class="dot-fl late" />
+  <circle cx={x(2024)} cy={y(ha(data.channel[last]))} r="4.5" class="dot-ch late" />
+  {!compact && <>
+    <text x={R} y={T - 16} class="ct sm end late t-fl">floodplain pits remain</text>
+    <text x={x(2023.3)} y={y(1.1)} class="ct sm end late t-ch mask">channel refilled</text>
+  </>}
+</svg>
+))}
+<ul class="fig-legend">
+  <li><span class="sw line" style="background:#4aa3d8"></span>Pits in the river channel</li>
+  <li><span class="sw line" style="background:#e8a04c"></span>Pits on the floodplain</li>
+  <li><span class="sw" style="background:color-mix(in srgb, #3fa66b 22%, transparent)"></span>After the ban</li>
+</ul>
+<style>
+  .ln { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .ch { stroke: #4aa3d8; }
+  .fl { stroke: #e8a04c; }
+  .dot-ch { fill: #4aa3d8; }
+  .dot-fl { fill: #e8a04c; }
+  .t-ch { fill: #4aa3d8; }
+  .t-fl { fill: #e8a04c; }
+  .mask { paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+  .ban { fill: #3fa66b; fill-opacity: 0.1; }
+  .banline { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 3 4; }
+</style>

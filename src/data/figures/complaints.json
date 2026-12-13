@@ -1,0 +1,8 @@
+{
+  "source": "Household survey on the Someshwari River at Durgapur, January 2024: 97 of 337 classified respondents attempted a formal complaint. Thesis Figure 8.6b and Figure 9.1d.",
+  "groups": [
+    { "key": "ok", "n": 5, "label": "addressed" },
+    { "key": "press", "n": 42, "label": "met pressure to stop" },
+    { "key": "none", "n": 50, "label": "neither" }
+  ]
+}
